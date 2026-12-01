@@ -51,7 +51,7 @@ Run the [route-only by default example](../../examples/javascript/taskrun-modes.
 
 **No test here claims live service execution.** Admission needs a real eligible released task, scope, policy and host support; persisted state is required for continuations. [Execution modes](../execution-modes.md) · [Developer checklist](../developer-checklist.md)
 
-## Inspected newer source methods (not a registry claim)
+## Current SDK method reference
 
 | Operation | JavaScript source signature | Boundary |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ Run the [route-only by default example](../../examples/javascript/taskrun-modes.
 | Optimization | `startOptimization(input, options)`, `getOptimizationRun(runId)`, `cancelOptimizationRun(runId, options)` | Provider-backed; approved dataset/holdout, separate evaluation/release. |
 | Signals | `bindPackSignalMappings(packId, {aiSystemId, connectionId, approve})`, `revokeSignalMapping(mappingId, expectedMappingDigest)` | Explicit authorization, exact mapping digest. |
 
-Use only the matching installed package contract. For credential rotation, source accepts `apiCredentialProvider` returning a Vira customer API key; the deprecated `accessTokenProvider` alias does not accept identity-provider JWTs. See [source checkpoint](../source-capability-update.md).
+Use the matching installed package contract (the current release version was confirmed in the registry). For credential rotation, source accepts `apiCredentialProvider` returning a Vira customer API key; the deprecated `accessTokenProvider` alias does not accept identity-provider JWTs. See [source checkpoint](../source-capability-update.md).
 
 ## Related resources
 
