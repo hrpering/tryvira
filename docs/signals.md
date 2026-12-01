@@ -73,6 +73,12 @@ This **declares a reference**; it does not create a trusted producer, guarantee 
 
 The richer executable behavior can use a conditional guard or Strategy condition, but avoid teaching consumers that a plain unchecked object is a trusted Boolean. If a required hard-authority Signal is absent or invalid, the runtime should abstain or fail closed according to its policy, not silently treat it as false.
 
+## Binding and revoking Pack Signal mappings
+
+In the current JavaScript SDK, use `getPackSignalReadiness(packId)` to inspect readiness, then `bindPackSignalMappings(packId, {aiSystemId, connectionId, approve:false})` to request scoped binding after authorization. The optional approval must be a separate explicit human decision. In MCP, discover `bind_pack_signal_mappings` and its live schema. Binding is not release or proof of runtime attestation.
+
+To revoke an active mapping, read its actual current identity and digest; JS `revokeSignalMapping(mappingId, expectedMappingDigest)` or MCP `revoke_signal_mapping` requires explicit authorization and the exact current digest. Revocation does not erase historical evidence or allow the same mapping to be reactivated. Confirm server readback; never fabricate a digest or retry a stale decision. For Python, verify the installed method or use a supported alternate surface only when the operation is absent.
+
 ## Signal versus feedback, outcome and quality score
 
 - **Feedback** is a user's or operator's correction about a response. It is evidence, not a released Signal definition.
