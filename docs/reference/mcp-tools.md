@@ -1,10 +1,8 @@
 # MCP integration reference
 
-**Historical npm artifact checkpoint:** [`@tryvira/mcp`](https://www.npmjs.com/package/@tryvira/mcp) `0.1.90` (27 November 2026). The registry tarball was checked against the **99 advertised tools** in the snapshot below.
+**Current verified npm artifact:** [`@tryvira/mcp`](https://www.npmjs.com/package/@tryvira/mcp) `0.1.105` (2 December 2026). The registry tarball contains 102 advertised tools matching the maintained source name inventory. Live tool schemas, configured scope and authority remain separate.
 
-The MCP package is a separate customer-facing client with narrower coverage than the full product. The published MCP tool catalog is separate from JavaScript, Python and HTTP capabilities.
-
-**Compatibility note:** The verified published npm package `0.1.90` advertises **99 tools**; the historical source candidate `0.1.91` had matching names. Current maintained source and registry metadata confirm `0.1.105`; see [source capability notes](../source-capability-update.md). Historical parity does not establish the current installed catalog or live hosted schema/authority. See the [source/npm comparison](../mcp-surface-parity.md). The snapshot does not prove a deployed hosted endpoint.
+MCP provides a curated client surface, not a replacement for the SDK or the Vira service. See the [source/npm comparison](../mcp-surface-parity.md).
 
 ## Discover what the installed server supports
 
@@ -14,30 +12,30 @@ A returned tool schema describes how to call that tool; it does not grant author
 
 ## Registry-verified published tool inventory
 
-The [public npm MCP tool snapshot](mcp-published-tools.json) is tagged `@tryvira/mcp@0.1.90` and was extracted from the published npm tarball. This is a **versioned discovery reference**, not an authorization grant or substitute for live `tools/list`.
+The [public npm MCP tool snapshot](mcp-published-tools.json) is tagged `@tryvira/mcp@0.1.105` and was extracted from the published npm tarball. This is a **versioned discovery reference**, not an authorization grant or substitute for live `tools/list`.
 
-### Promoted review and control families in 0.1.90
+### Promoted review and control families in 0.1.105
 
 | Goal | Tools to discover | Read/write boundary |
 | --- | --- | --- |
 | Inspect active scope | `get_scope` | Read configured organization/project/environment; do not infer a new permission |
-| Work with review notifications | `list_inbox`, `mark_inbox_read` | Listing is read-only; marking read is a persisted write |
+| Work with review notifications | `list_inbox`, `read_notification_updates`, `mark_inbox_read` | Listing is read-only; marking read is a persisted write |
 | Inspect and decide conflicts | `inspect_conflicts`, `get_conflict_inspection`, `resolve_conflict` | Inspection creates persisted state; resolution requires explicit approval and server authorization |
 | Access other registered Control API operations | `read_control_api`, `write_control_api` | Generic access still requires a documented registered route, role, policy, effect approval and a persisted receipt |
 
-The dedicated optimization tools from the older 0.1.60 catalog are **not first-class tools in 0.1.90**. Never guess their endpoints or use `write_control_api` to bypass a denial. Provider, actor, tenant, evaluation and release prerequisites still apply. This does **not** establish complete Studio administration or optimizer parity.
+The dedicated optimization tools from the older 0.1.60 catalog are **not first-class tools in 0.1.105**. Never guess their endpoints or use `write_control_api` to bypass a denial. Provider, actor, tenant, evaluation and release prerequisites still apply. This does **not** establish complete Studio administration or optimizer parity.
 
 ## Product-level coverage
 
-The registry-verified 0.1.90 package offers a deliberately promoted public lifecycle surface plus generic access to documented registered Control API operations. It offers promoted AI System connections, scoped task/point/strategy reads, TaskRun resolve/start/read/events/continue/cancel/retry, observations and feedback, Teach proposals, evaluations, Pack lifecycle and revision actions, runtime projection, plus registered Control API reads/writes. **Not every wider product feature (including trace search or host authorization) has its own promoted `0.1.90` tool.** It does not provide complete parity with the JavaScript SDK or Python client, so use the installed server's live `tools/list` for exact schemas and scoped availability.
+The registry-verified 0.1.105 package offers a deliberately promoted public lifecycle surface plus generic access to documented registered Control API operations. It offers promoted AI System connections, scoped task/point/strategy reads, TaskRun resolve/start/read/events/continue/cancel/retry, observations and feedback, Teach proposals, evaluations, Pack lifecycle and revision actions, runtime projection, plus registered Control API reads/writes. **Not every wider product feature (including trace search or host authorization) has its own promoted `0.1.105` tool.** It does not provide complete parity with the JavaScript SDK or Python client, so use the installed server's live `tools/list` for exact schemas and scoped availability.
 
 If a requested operation is absent, use another documented customer-facing surface only when that surface's current public contract is available. Use the names, schemas and authorization decisions returned by the configured server.
 
 Canonical MCP names in the inspected source include `connect_ai_system`, `record_user_feedback` and `record_business_outcome`. Older names can remain callable as compatibility aliases without appearing in `tools/list`. Always prefer the installed server's advertised names and schemas.
 
-## Current source additions and evidence
+## Current artifact capabilities and evidence
 
-Check live discovery for `get_task_run_evidence` (read-only), `queue_task_run_host_dispatch` (effectful, existing exact human approval required), `get_ai_usage_reconciliation` (read-only), `execute_managed_chat` (billable), and Compound plan save/list/read. The maintained source filters declarations to a curated public allowlist, so a declared implementation is not necessarily advertised. See [source capability notes](../source-capability-update.md).
+Check live discovery for `get_task_run_evidence` (read-only), `queue_task_run_host_dispatch` (effectful, existing exact human approval required), `get_ai_usage_reconciliation` (read-only), `execute_managed_chat` (billable), and Compound plan save/list/read. For Signals, discover `bind_pack_signal_mappings` and `revoke_signal_mapping`; both change governed state. Dedicated optimization, Program creation and trace-search tools are not advertised as first-class names in this artifact. Use documented installed SDK operations when absent. See [source capability notes](../source-capability-update.md).
 
 ## Shared operation policy
 
