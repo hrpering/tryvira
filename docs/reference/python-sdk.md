@@ -1,6 +1,6 @@
 # Python SDK
 
-**Package:** [`tryvira-sdk`](https://pypi.org/project/tryvira-sdk/). **Inspected source manifest:** `0.1.88` (2 December 2026; source only); verify the PyPI release independently.
+**Package:** [`tryvira-sdk`](https://pypi.org/project/tryvira-sdk/). **Inspected source manifest:** `0.1.88` (2 December 2026; also confirmed in registry metadata); recheck PyPI before pinning.
 
 **Runtime:** Python 3.10+
 
