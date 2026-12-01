@@ -6,7 +6,10 @@ export function buildInspectionInput(tool, raw, env) {
     "get_task_run", "list_task_run_events", "get_task_run_evidence",
     "list_compound_task_plans", "get_compound_task_plan", "get_ai_usage_reconciliation",
     "get_connection_health", "list_connection_inventory", "list_inbox", "read_notification_updates",
-    "get_conflict_inspection",
+    "get_conflict_inspection", "list_organization_units", "list_organization_unit_members",
+    "list_project_organization_units", "list_ai_system_unit_grants", "list_organization_billing_admins",
+    "list_notification_destinations", "preview_organization_unit_archive", "get_ai_credit_wallet",
+    "list_ai_credit_budgets", "list_ai_usage_receipts", "get_ai_usage_summary", "get_job", "get_evaluation", "list_evaluations",
   ]);
   if (!inspectedReadOnly.has(tool?.name)
     || tool.annotations?.readOnlyHint === false
@@ -42,7 +45,7 @@ export function buildInspectionInput(tool, raw, env) {
     if (input[field] === undefined || input[field] === null) throw new Error(`Missing required argument: ${field}`);
   }
   // The server remains the full JSON Schema and authority validator.
-  for (const field of ["taskRunId","planId","executionId","inspectionId","connectionId"]) {
+  for (const field of ["taskRunId","planId","executionId","inspectionId","connectionId","unitId","targetProjectId","aiSystemId","jobId","evaluationId"]) {
     if (Object.hasOwn(input,field) && (typeof input[field] !== "string" || !input[field].trim())) throw new Error(`Invalid identifier: ${field}`);
   }
   return input;
