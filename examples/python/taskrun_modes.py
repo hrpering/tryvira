@@ -1,6 +1,6 @@
 """Route public Vira TaskRuns without inventing server outcomes.
 
-By default, this script requests a route proposal only. A live customer Vira
+By default, this script requests a route proposal only; remote routing may consume AI credits. A live customer Vira
 account is required for routing. Admission is an explicit opt-in, with a
 second assertion that the endpoint belongs to an authorized test scope.
 
@@ -11,8 +11,8 @@ Usage from examples/python after installing tryvira-sdk==0.1.75:
     python taskrun_modes.py COMPOUND
     python taskrun_modes.py HYBRID
 
-Required environment: VIRA_API_URL and VIRA_API_KEY.
-Admission additionally requires VIRA_AI_SYSTEM_ID.
+Required environment: VIRA_API_URL, VIRA_API_KEY and VIRA_AI_SYSTEM_ID.
+Optional evidence readback: VIRA_READ_TASKRUN_EVIDENCE=yes.
 Optional: VIRA_TASKRUN_INPUT, VIRA_TASKRUN_HOST_CAPABILITIES,
           VIRA_TASKRUN_HYBRID_PLAN_JSON, VIRA_CONNECTION_ID.
 """
@@ -49,7 +49,7 @@ def main() -> None:
     api_url = require("VIRA_API_URL")
     api_key = require("VIRA_API_KEY")
     prompt = os.environ.get("VIRA_TASKRUN_INPUT", "Summarize this support incident and note missing evidence")
-    request: dict = {"input": prompt, "requestedMode": mode}
+    request: dict = {"input": prompt, "requestedMode": mode, "aiSystemId": require("VIRA_AI_SYSTEM_ID")}
 
     if os.environ.get("VIRA_CONNECTION_ID"):
         request["connectionId"] = os.environ["VIRA_CONNECTION_ID"]
@@ -93,7 +93,6 @@ def main() -> None:
         admission = {
             "requestId": request_id,
             "taskRunId": task_run_id,
-            "aiSystemId": require("VIRA_AI_SYSTEM_ID"),
             **request,
             "budget": {"maxChildren": 4, "maxCalls": 8},
         }
@@ -110,6 +109,21 @@ def main() -> None:
             "persistedMode": state.get("mode"),
             "stateVersion": state.get("stateVersion"),
         }, indent=2))
+
+        if os.environ.get("VIRA_READ_TASKRUN_EVIDENCE") == "yes":
+            read_evidence = getattr(client, "get_task_run_evidence", None)
+            if not callable(read_evidence):
+                print("TaskRun evidence unavailable in installed SDK")
+            else:
+                evidence = read_evidence(task_run_id)
+                # Do not log raw customer payloads or infer final verification.
+                print(json.dumps({
+                    "stage": "evidence_readback",
+                    "taskRunId": task_run_id,
+                    "evidenceReturned": getattr(evidence, "body", None) is not None,
+                    "requestId": getattr(evidence, "request_id", None),
+                    "verifiedFinalAnswer": "not established",
+                }, indent=2))
 
         # Do not assume a COMPLETED status; do not invent continuation state.
         # Actual model and external tool execution remain host-authorized.
