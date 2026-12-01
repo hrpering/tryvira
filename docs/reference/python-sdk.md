@@ -39,7 +39,7 @@ For a real but route-only-by-default script, see [Python TaskRun modes](../../ex
 
 Do not invent a `stateVersion` for continuation. A routed task is not proof of an authorized or completed run. [Execution modes](../execution-modes.md) · [Developer checklist](../developer-checklist.md)
 
-## Inspected newer source methods (not a registry claim)
+## Current Python SDK method reference
 
 | Operation | Python source signature | Boundary |
 | --- | --- | --- |
