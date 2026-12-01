@@ -1,11 +1,11 @@
 # Python examples
 
-These examples use `tryvira-sdk==0.1.75` and `from vira import ViraClient`.
+These examples use `tryvira-sdk==0.1.88` and `from vira import ViraClient`.
 
 ## Install and configure
 
 ```bash
-python -m pip install tryvira-sdk==0.1.75
+python -m pip install tryvira-sdk==0.1.88
 export VIRA_API_URL="https://api.example.invalid"
 export VIRA_API_KEY="<server-side-key>"
 export VIRA_ORGANIZATION_ID="<organization-id>"
@@ -50,7 +50,7 @@ The reader checks the installed `get_task_run_evidence` capability and outputs o
 ## Prompt for a coding agent
 
 ```text
-Integrate tryvira-sdk==0.1.75 into this existing Python application.
+Integrate tryvira-sdk==0.1.88 into this existing Python application.
 
 Inspect Python version, dependency files, configuration conventions, and the smallest
 integration module first. Implement a focused example using ViraClient, connect_once,
