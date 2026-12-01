@@ -56,13 +56,14 @@ Run the [route-only by default example](../../examples/javascript/taskrun-modes.
 | Operation | JavaScript source signature | Boundary |
 | --- | --- | --- |
 | Inspect run evidence | `getTaskRunEvidence(taskRunId, {includeResult?: boolean})` | Default is evidence-only. Request result explicitly only as the authenticated run owner; result is not universal post-model verification. |
+| TaskRun history | `listTaskRuns({limit, cursor, aiSystemId, conversationId})` | For session filtering provide both IDs; paginate, do not present a partial result as complete. |
 | Persist Compound plan | `saveCompoundTaskPlan(plan, {idempotencyKey})` | Immutable scoped plan; no execution. |
 | Read Compound plan | `listCompoundTaskPlans({limit, cursor})`, `getCompoundTaskPlan(planId)` | Read-only. |
 | Strategy usage | `getAIUsageReconciliation(executionId)` | Read-only provider/credit evidence. |
 | Inbox | `listInbox({limit, cursor, search})`, `readNotificationUpdates({afterId, count})`, `markInboxRead(notificationId, {idempotencyKey})` | Mark-read changes state. |
 | Conflicts | `inspectConflicts({proposed, active, controls, id}, {idempotencyKey})`, `getConflictInspection(id)`, `resolveConflictInspection(id, status, {authorityDigest, idempotencyKey})` | Inspection persists; resolution is APPROVED or REJECTED, not release. |
 | Optimization | `startOptimization(input, options)`, `getOptimizationRun(runId)`, `cancelOptimizationRun(runId, options)` | Provider-backed; approved dataset/holdout, separate evaluation/release. |
-| Signals | `bindPackSignalMappings(packId, {aiSystemId, connectionId, approve})`, `revokeSignalMapping(mappingId, expectedMappingDigest)` | Explicit authorization, exact mapping digest. |
+| Signals | `getPackSignalReadiness(packId)`, `bindPackSignalMappings(packId, {aiSystemId, connectionId, approve})`, `revokeSignalMapping(mappingId, expectedMappingDigest)` | Explicit authorization, exact mapping digest. |
 
 Use the matching installed package contract (the current release version was confirmed in the registry). For credential rotation, source accepts `apiCredentialProvider` returning a Vira customer API key; the deprecated `accessTokenProvider` alias does not accept identity-provider JWTs. See [source checkpoint](../source-capability-update.md).
 
