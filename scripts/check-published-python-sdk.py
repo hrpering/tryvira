@@ -91,3 +91,20 @@ for missing in ("organizationId","projectId","environmentId"):
     except ValueError as error:
         assert str(error)=="SDK_OBSERVATION_FIELD_REQUIRED"
 print("PUBLISHED_PYTHON_SKILL_OBSERVE_ENVELOPE_PASS (mock transport, no live Vira API)")
+
+
+# Current release: evidence is a scoped GET, not a new run or a JS-style result option.
+from inspect import signature
+assert "include_result" not in signature(ViraClient.get_task_run_evidence).parameters
+assert callable(getattr(ViraClient, "get_task_run_evidence", None))
+evidence_calls = []
+def evidence_transport(url, method, headers, body, timeout):
+    evidence_calls.append((url, method))
+    return 200, {"x-request-id": "offline-evidence-test"}, b'{"evidence":{"taskRunId":"synthetic-run","children":[]}}'
+with ViraClient("https://api.example.invalid", api_key="offline-only", transport=evidence_transport) as client:
+    evidence = client.get_task_run_evidence("synthetic-run")
+assert evidence is not None and evidence.status == 200
+assert len(evidence_calls) == 1
+assert evidence_calls[0][1] == "GET"
+assert evidence_calls[0][0].endswith("/v1/task-runs/synthetic-run/evidence")
+print("PUBLISHED_PYTHON_TASKRUN_EVIDENCE_SERIALIZATION_PASS (offline only)")
