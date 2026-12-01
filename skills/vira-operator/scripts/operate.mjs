@@ -9,23 +9,25 @@ import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 
 export const GROUPS = Object.freeze({
-  connections: "connectSystem listAISystems deleteAISystem deleteAISystemCascade getAISystem connectAdapter connectOnce connectionHealth getConnection listSystemConnections inventory testConnection".split(" "),
-  observation: "observe trace searchRuntimeTraces outcome feedback observeBatch observeSdk listConversationArchive importConversationArchive revokeConversation".split(" "),
-  discovery: "discover resolveSemantic resolveSemanticRuntime listDiscoveryCandidates createSignalDiscoveryProposal reviewSignalDiscoveryProposal materializeSignalDiscovery createSignalMapping getSignalMapping reviewSignalMapping".split(" "),
+  connections: "connectSystem listAISystems deleteAISystem deleteAISystemCascade getAISystem connectAdapter connectOnce connectAiSystem connectionHealth getConnection listSystemConnections inventory testConnection".split(" "),
+  observation: "observe trace searchRuntimeTraces outcome feedback recordUserFeedback recordBusinessOutcome observeBatch observeSdk listConversationArchive importConversationArchive revokeConversation".split(" "),
+  discovery: "discover resolveSemantic resolveSemanticRuntime listDiscoveryCandidates createSignalDiscoveryProposal reviewSignalDiscoveryProposal materializeSignalDiscovery createSignalMapping getSignalMapping reviewSignalMapping bindPackSignalMappings revokeSignalMapping".split(" "),
   authoring: "listBehaviorStrategies deleteBehaviorStrategy getBehaviorStrategy createBehaviorStrategy listSemanticTasks deleteSemanticTask createSemanticTask listBehaviorPoints deleteBehaviorPoint createBehaviorPoint listBehaviorPrograms getBehaviorProgram deleteBehaviorProgram deleteBehaviorProgramCascade createBehaviorProgram createBehaviorStrategyVariant validateBehaviorStrategy activateBehaviorStrategy simulateBehaviorStrategy".split(" "),
   packs: "listPacks deletePack importPack installPack diagnosePack evaluatePack approvePack releasePack previewPackUpgrade createPackRevision getPackRevision getPackRevisionDiff transitionPackRevision materializePackRevision".split(" "),
-  execution: "executeRuntime resolveRuntime resolveBoundary authorizeHostAction createHostActionApproval compileBehaviorCapsule serveBehaviorProjection attestCapabilities resolveCapabilities recordCapabilityTrace resolveModelServing recordModelServingTrace startStrategyExecution getStrategyExecution getStrategyExecutionTrace continueStrategyExecution cancelStrategyExecution resolveTaskRun startTaskRun startTaskRunFromPrompt getTaskRun listTaskRunEvents continueTaskRun cancelTaskRun retryTaskRun listCapabilities".split(" "),
+  execution: "executeRuntime resolveRuntime resolveBoundary authorizeHostAction createHostActionApproval compileBehaviorCapsule serveBehaviorProjection attestCapabilities resolveCapabilities recordCapabilityTrace resolveModelServing recordModelServingTrace startStrategyExecution getStrategyExecution getStrategyExecutionTrace continueStrategyExecution cancelStrategyExecution resolveTaskRun startTaskRun startTaskRunFromPrompt getTaskRun getTaskRunEvidence listTaskRuns listTaskRunEvents listCompoundTaskPlans saveCompoundTaskPlan getCompoundTaskPlan getAIUsageReconciliation executeManagedChat continueTaskRun cancelTaskRun retryTaskRun listCapabilities".split(" "),
+  governance: "listInbox readNotificationUpdates markInboxRead inspectConflicts getConflictInspection resolveConflictInspection startOptimization getOptimizationRun cancelOptimizationRun".split(" "),
+  billing: "getAICreditWallet listAICreditBudgets listAIUsageReceipts getAIUsageSummary reserveAICredits releaseAICreditReservation".split(" "),
   teach: "submitTeachEvidence createTeachAnalysis getTeachAnalysis createCrossConversationTeachAnalysis createTeachProposal getTeachRunBehaviorSet listTeachRuns getTeachRunRecommendation acceptTeachRecommendation rejectTeachRecommendation editTeachRecommendation transitionTeachProposal requestTeachProposalChanges".split(" "),
   evaluation: "startEvaluation startComparativeEvaluation evaluateQuality getEvaluation getEvaluationComparison reviewComparativeFinding createEvaluationPlan getEvaluationPlan sealEvaluationPlan createImprovementProposal getImprovementProposal reviewImprovementProposal editImprovementProposalAsNew createBehaviorRevisionCandidate evaluateBehaviorRevisionCandidate transitionBehaviorRevisionCandidate createRelease createManualRelease releaseProgramManually recordDeploymentComparison recordDeploymentHealth".split(" "),
 });
 
 export const READ_METHODS = new Set(
-  "listAISystems getAISystem connectionHealth getConnection listSystemConnections inventory searchRuntimeTraces listConversationArchive listDiscoveryCandidates getSignalMapping listBehaviorStrategies getBehaviorStrategy listSemanticTasks listBehaviorPoints listBehaviorPrograms getBehaviorProgram listPacks getPackRevision getPackRevisionDiff getStrategyExecution getStrategyExecutionTrace getTaskRun listTaskRunEvents listCapabilities getTeachAnalysis getTeachRunBehaviorSet listTeachRuns getTeachRunRecommendation getEvaluation getEvaluationComparison getEvaluationPlan getImprovementProposal".split(" ")
+  "listAISystems getAISystem connectionHealth getConnection listSystemConnections inventory searchRuntimeTraces listConversationArchive listDiscoveryCandidates getSignalMapping listBehaviorStrategies getBehaviorStrategy listSemanticTasks listBehaviorPoints listBehaviorPrograms getBehaviorProgram listPacks getPackRevision getPackRevisionDiff getStrategyExecution getStrategyExecutionTrace getTaskRun getTaskRunEvidence listTaskRuns listTaskRunEvents listCompoundTaskPlans getCompoundTaskPlan getAIUsageReconciliation listInbox readNotificationUpdates getConflictInspection getOptimizationRun getAICreditWallet listAICreditBudgets listAIUsageReceipts getAIUsageSummary listCapabilities getTeachAnalysis getTeachRunBehaviorSet listTeachRuns getTeachRunRecommendation getEvaluation getEvaluationComparison getEvaluationPlan getImprovementProposal".split(" ")
 );
-// Proposal-only routing does not execute model/tool/host actions, but still needs valid scope.
+// Proposal-only routing does not admit a run; remote inference may consume credits.
 export const PROPOSAL_METHODS = new Set("resolveTaskRun".split(" "));
 export const HIGH_IMPACT = new Set(
-  "deleteAISystem deleteAISystemCascade revokeConversation deleteBehaviorStrategy deleteSemanticTask deleteBehaviorPoint deleteBehaviorProgram deleteBehaviorProgramCascade deletePack approvePack releasePack createRelease createManualRelease releaseProgramManually activateBehaviorStrategy cancelStrategyExecution cancelTaskRun createHostActionApproval authorizeHostAction transitionTeachProposal transitionPackRevision transitionBehaviorRevisionCandidate reviewImprovementProposal materializePackRevision".split(" ")
+  "deleteAISystem deleteAISystemCascade revokeConversation deleteBehaviorStrategy deleteSemanticTask deleteBehaviorPoint deleteBehaviorProgram deleteBehaviorProgramCascade deletePack approvePack releasePack createRelease createManualRelease releaseProgramManually activateBehaviorStrategy cancelStrategyExecution cancelTaskRun createHostActionApproval authorizeHostAction transitionTeachProposal transitionPackRevision transitionBehaviorRevisionCandidate reviewImprovementProposal materializePackRevision resolveConflictInspection startOptimization cancelOptimizationRun bindPackSignalMappings revokeSignalMapping executeManagedChat reserveAICredits releaseAICreditReservation".split(" ")
 );
 const ALL = new Map();
 for (const [group, methods] of Object.entries(GROUPS)) {
@@ -41,7 +43,12 @@ export const supportedOperations = clientOrPrototype => Object.values(OPERATIONS
 export function requireExecutionAuthority({ method, confirm = false, acknowledge = "", env = {} }) {
   const op = operation(method);
   if (!op) throw new Error("OPERATION_NOT_ALLOWLISTED");
-  if (op.level === "read" || op.level === "proposal") return op;
+  if (op.level === "read") return op;
+  if (op.level === "proposal") {
+    if (!confirm || env.VIRA_ALLOW_BILLABLE_ROUTING !== "true") throw new Error("PROPOSAL_REQUIRES_CONFIRM_AND_VIRA_ALLOW_BILLABLE_ROUTING_TRUE");
+    if (![env.VIRA_ORGANIZATION_ID,env.VIRA_PROJECT_ID,env.VIRA_ENVIRONMENT_ID].every(x => typeof x === "string" && x.trim())) throw new Error("PROPOSAL_REQUIRES_EXPLICIT_SCOPE_ENV");
+    return op;
+  }
   if (!confirm || env.VIRA_ALLOW_MUTATIONS !== "true") throw new Error("MUTATION_REQUIRES_CONFIRM_AND_VIRA_ALLOW_MUTATIONS_TRUE");
   if (op.level === "high-impact" && acknowledge !== method) throw new Error("HIGH_IMPACT_REQUIRES_EXACT_METHOD_ACK");
   if (![env.VIRA_ORGANIZATION_ID,env.VIRA_PROJECT_ID,env.VIRA_ENVIRONMENT_ID].every(x => typeof x === "string" && x.trim()))
@@ -65,6 +72,8 @@ export function parseArguments(text) {
 }
 export async function invokeClient(client, method, args, options) {
   const op = requireExecutionAuthority({ method, ...options });
+  if (method === "resolveTaskRun" && (typeof args[0]?.aiSystemId !== "string" || !args[0].aiSystemId.trim())) throw new Error("TASKRUN_ROUTING_REQUIRES_AI_SYSTEM_ID");
+  if (method === "getTaskRunEvidence" && args[1]?.includeResult === true && options?.env?.VIRA_ALLOW_CONTENT_OUTPUT !== "true") throw new Error("RESULT_READ_REQUIRES_EXPLICIT_CONTENT_OPT_IN");
   if (typeof client?.[method] !== "function") throw new Error("METHOD_UNAVAILABLE_IN_INSTALLED_SDK");
   // Own allowlist above prevents property-name injection and arbitrary client internals.
   const result = await client[method](...args);
@@ -77,7 +86,7 @@ export function safeSummary(value, depth = 0, includeContent = false) {
   const out = {};
   for (const [k,v] of Object.entries(value).slice(0, 150)) {
     if (/api.?key|secret|password|authorization|access.?token|refresh.?token|credential|private.?key/i.test(k)) out[k] = "[REDACTED]";
-    else if (!includeContent && /^prompt$|^input$|^output$|^message$|^content$|^text$|^payload$|^messages$|^rawResponse$/i.test(k)) out[k] = "[CONTENT_HIDDEN]";
+    else if (!includeContent && /^prompt$|^input$|^output$|^message$|^content$|^text$|^payload$|^messages$|^rawResponse$|^finalOutput$|^outputText$|^assistantMessage$|^resultText$|^providerResponse$|^finalAnswer$/i.test(k)) out[k] = "[CONTENT_HIDDEN]";
     else out[k] = safeSummary(v, depth + 1, includeContent);
   }
   return out;
@@ -104,7 +113,8 @@ const usage = () => [
   "  node operate.mjs plan <method> --args <json-file>",
   "  node operate.mjs run <method> --args <json-file> [--confirm] [--ack <method>]",
   "  JSON format: {\"args\":[...]} matching the installed SDK signature.",
-  "  Read/proposal operations execute directly. Mutations require VIRA_ALLOW_MUTATIONS=true and --confirm.",
+  "  Reads execute directly; proposals require VIRA_ALLOW_BILLABLE_ROUTING=true and --confirm.",
+  "  Mutations require VIRA_ALLOW_MUTATIONS=true and --confirm.",
   "  For permitted source content, explicitly set VIRA_ALLOW_CONTENT_OUTPUT=true and --show-content.",
   "  High-impact operations additionally require --ack <exactMethod>. Never infer human authorization from flags.",
 ].join("\n");
@@ -139,7 +149,7 @@ async function cli(argv=process.argv.slice(2)) {
   const args=parseArguments(raw);
   const op=operation(value);
   if (command==="plan") {
-    console.log(JSON.stringify({operation:value,group:op.group,level:op.level,argCount:args.length,requiresConfirm:!["read","proposal"].includes(op.level),requiresAck:op.level==="high-impact",sdkOperation:true,liveCall:false},null,2));
+    console.log(JSON.stringify({operation:value,group:op.group,level:op.level,argCount:args.length,requiresConfirm:op.level!=="read",requiresAck:op.level==="high-impact",sdkOperation:true,liveCall:false},null,2));
     return;
   }
   const a=rest.indexOf("--ack");const acknowledge=a>=0?rest[a+1]:"";
@@ -149,6 +159,7 @@ async function cli(argv=process.argv.slice(2)) {
   const includeContent=rest.includes("--show-content");
   if (includeContent && process.env.VIRA_ALLOW_CONTENT_OUTPUT !== "true")
     throw new Error("CONTENT_OUTPUT_REQUIRES_EXPLICIT_OPT_IN");
+  if (value === "getTaskRunEvidence" && args[1]?.includeResult === true && !includeContent) throw new Error("RESULT_READ_REQUIRES_SHOW_CONTENT");
   const client=await loadClient();
   const result=await invokeClient(client,value,args,{confirm,acknowledge,env:process.env});
   console.log(JSON.stringify(safeSummary(result,0,includeContent),null,2));
