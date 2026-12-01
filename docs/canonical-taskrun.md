@@ -54,7 +54,6 @@ A **routing proposal** is not admission. **ADMITTED** is not COMPLETED. **COMPLE
 The current public npm SDK defines `startTaskRun`, `getTaskRun` and `listTaskRunEvents`. Calling the server's TaskRun admission normally lets the backend perform semantic and mode selection. No separate direct projection call is needed in the chatbot.
 
 ```js
-import { randomUUID } from "node:crypto";
 import { ViraClient } from "@tryvira/sdk";
 
 const vira = new ViraClient({
@@ -63,7 +62,9 @@ const vira = new ViraClient({
   failureMode: "throw",
 });
 
-const suffix = randomUUID();
+// Persist one operation identity in your app before a retryable request.
+const suffix = process.env.VIRA_TASKRUN_OPERATION_ID;
+if (!suffix || !/^[A-Za-z0-9._-]{1,80}$/.test(suffix)) throw new Error("Set a stable operation ID");
 const taskRunId = "task-run-" + suffix;
 const requestId = "request-" + suffix;
 const admission = await vira.startTaskRun({
@@ -76,9 +77,13 @@ const admission = await vira.startTaskRun({
   budget: { maxChildren: 4, maxCalls: 8 },
 }, { idempotencyKey: "task-run:start:" + requestId });
 
-// An accepted run is asynchronous. Read actual persisted state.
+// Require the actual server admission; a route-only response is not a run.
+if (admission?.status !== 201 || admission?.body?.proposalOnly === true || admission?.body?.taskRun?.taskRunId !== taskRunId) {
+  throw new Error("TASKRUN_ADMISSION_NOT_CONFIRMED");
+}
 const state = await vira.getTaskRun(taskRunId);
-console.log(state?.body?.taskRun?.status);
+if (state?.status !== 200 || state?.body?.taskRun?.taskRunId !== taskRunId) throw new Error("TASKRUN_READBACK_NOT_CONFIRMED");
+console.log(state.body.taskRun.status);
 // Do not assume the server returned a chatbot answer or a post-model verifier receipt.
 ```
 
