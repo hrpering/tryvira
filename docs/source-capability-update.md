@@ -32,7 +32,7 @@ The JavaScript evidence signature accepts `getTaskRunEvidence(taskRunId, {includ
 
 ## Example acceptance
 
-The [JS](../examples/javascript/taskrun-modes.mjs) and [Python](../examples/python/taskrun_modes.py) runners remain route-only by default; an explicit non-production admission opt-in is required. Optional evidence readback is capability-gated. The [Next.js chatbot](../examples/frameworks/node-next/README.md) remains a pending-admission example until real output-bound verification is integrated and accepted. Never substitute an OFF provider response for missing ON output.
+The [JS](../examples/javascript/taskrun-modes.mjs) and [Python](../examples/python/taskrun_modes.py) runners remain route-only by default; an explicit non-production admission opt-in is required. Optional evidence readback is capability-gated. The [Next.js chatbot](../examples/frameworks/node-next/README.md) includes an optional local owner-scoped viewer for completed managed COMPOUND/HYBRID results; generic verified chatbot response acceptance remains separate. Never substitute an OFF provider response for missing ON output.
 
 Regenerate package lockfiles and the versioned inventory from actual registry artifacts; verify clean consumer tests. Do not expose private source code, credentials, or customer evidence.
 
