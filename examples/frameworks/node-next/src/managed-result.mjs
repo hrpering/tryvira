@@ -57,7 +57,30 @@ export function confirmedState(response, identity, expectedStatus = 200) {
       || !identityFields.every(k=>id(identity[k]) && run[k] === identity[k])
       || !modes.has(run.mode) || (identity.mode && run.mode !== identity.mode)
       || !states.has(run.status) || !Number.isSafeInteger(run.stateVersion) || run.stateVersion < 0) fail();
+  if (identity.minimumVersion !== undefined && (!Number.isSafeInteger(identity.minimumVersion) || run.stateVersion < identity.minimumVersion)) fail();
+  if (identity.planDigest !== undefined && run.planDigest !== identity.planDigest) fail();
+  if (identity.authorityDigest !== undefined && run.authorityDigest !== identity.authorityDigest) fail();
+  if (identity.selectedTaskKeys !== undefined && (!Array.isArray(run.selectedTaskKeys)
+      || run.selectedTaskKeys.length !== identity.selectedTaskKeys.length
+      || new Set(run.selectedTaskKeys).size !== run.selectedTaskKeys.length
+      || identity.selectedTaskKeys.some(k=>!run.selectedTaskKeys.includes(k)))) fail();
+  if (run.stateVersion===identity.minimumVersion && Object.hasOwn(identity,"initialCheckpoint")
+      && (run.checkpoint?.executionDigest ?? null)!==identity.initialCheckpoint) fail();
   return run;
+}
+
+export function bindAdmission(response, identity) {
+  const run=confirmedState(response,identity,201);
+  const binding={...identity,mode:run.mode,minimumVersion:run.stateVersion};
+  if (["COMPOUND","HYBRID"].includes(run.mode)) {
+    if (response.body.proposalOnly!==false || run.status!=="ADMITTED"
+        || !digest(run.planDigest) || !digest(run.authorityDigest)
+        || !Array.isArray(run.selectedTaskKeys) || run.selectedTaskKeys.length<2
+        || run.selectedTaskKeys.some(k=>!id(k)) || new Set(run.selectedTaskKeys).size!==run.selectedTaskKeys.length) fail();
+    return {...binding,planDigest:run.planDigest,authorityDigest:run.authorityDigest,selectedTaskKeys:[...run.selectedTaskKeys],
+      initialCheckpoint:run.checkpoint?.executionDigest ?? null};
+  }
+  return binding;
 }
 
 // Published result envelopes carry content digests. Recompute over ordered JSON
@@ -98,7 +121,7 @@ export function confirmedManagedOutput(response, state) {
     nodes.add(out.nodeKey);receipts.add(out.receiptId);selected.add(out.semanticTaskKey);
     return {nodeKey:out.nodeKey,semanticTaskKey:out.semanticTaskKey,output:out.output};
   });
-  if (state.mode==="COMPOUND" ? outputs.length!==1 : outputs.length!==keys.length || selected.size!==keys.length || keys.some(k=>!selected.has(k))) fail();
+  if (state.mode==="COMPOUND" ? outputs.length!==1 || outputs[0].nodeKey!=="compound-plan" : outputs.length!==keys.length || selected.size!==keys.length || keys.some(k=>!selected.has(k))) fail();
   return {outputs, resultDigest, clientExecutionAllowed:false, finalAnswerVerified:false};
 }
 
