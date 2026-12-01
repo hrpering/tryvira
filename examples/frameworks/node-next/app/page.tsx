@@ -15,6 +15,7 @@ type ChatResult = {
   error?: string;
   note?: string;
   readbackToken?: string;
+  readbackUnavailable?: boolean;
   managedResult?: { outputs: {nodeKey:string;semanticTaskKey:string;output:unknown}[]; finalAnswerVerified:false;clientExecutionAllowed:false };
 };
 
@@ -71,7 +72,9 @@ export default function Home() {
       } else if (result.observation?.state && result.observation.state !== "not_requested") {
         setNotice(`Baseline completed. Optional observation: ${result.observation.state}.`);
       }
-      if (result.runtimeCheck) {
+      if (result.readbackUnavailable) {
+        setNotice("TaskRun admitted, but an owner readback ticket could not be confirmed. Do not re-submit automatically.");
+      } else if (result.runtimeCheck) {
         setNotice(`TaskRun ${result.runtimeCheck.taskRunId ?? ""}: ${result.runtimeCheck.mode ?? ""} / ${result.runtimeCheck.status ?? ""}. Post-model verification is not exposed by this public sample; execution status is not a verified answer.`);
       }
     } catch {
