@@ -47,6 +47,12 @@ assert.throws(()=>buildInspectionInput(discoveredScopeTool,"[]",fixtureEnv),/JSO
 assert.throws(()=>buildInspectionInput({...discoveredScopeTool,name:"release_pack"},"{}",fixtureEnv),/read-only/);
 assert.throws(()=>buildInspectionInput({...discoveredScopeTool,annotations:{readOnlyHint:false}},"{}",fixtureEnv),/read-only/);
 assert.throws(()=>buildInspectionInput({...discoveredScopeTool,inputSchema:null},"{}",fixtureEnv),/schema/);
+const evidenceTool={name:"get_task_run_evidence",annotations:{readOnlyHint:true},inputSchema:{type:"object",properties:{taskRunId:{type:"string"}},required:["taskRunId"],additionalProperties:false}};
+assert.deepEqual(buildInspectionInput(evidenceTool,'{"taskRunId":"run-a"}',fixtureEnv),{taskRunId:"run-a"});
+assert.throws(()=>buildInspectionInput(evidenceTool,'{"taskRunId":"run-a","includeResult":true}',fixtureEnv),/Unknown argument/);
+assert.throws(()=>buildInspectionInput(evidenceTool,'{"taskRunId":" "}',fixtureEnv),/Invalid identifier/);
+assert.throws(()=>buildInspectionInput({...evidenceTool,name:"queue_task_run_host_dispatch"},'{"taskRunId":"run-a"}',fixtureEnv),/read-only/);
+assert.throws(()=>buildInspectionInput({...evidenceTool,name:"execute_managed_chat"},'{}',fixtureEnv),/read-only/);
 assert.match(mcpExample, /MCP.*JavaScript.*Python/s);
 assert.match(operator, /do not retry a denial/);
 assert.match(skill, /never.*retry.*denial|never.*authorization denial/i);
