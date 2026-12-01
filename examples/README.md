@@ -58,3 +58,5 @@ Every example directory includes a copy/paste English prompt for a coding agent.
 prompts require contract discovery, scoped credentials, real receipts, negative-path
 tests, and explicit approval before release; they are not instructions to fabricate
 success or bypass Vira authority.
+
+The Next.js example optionally reads owner-scoped completed managed COMPOUND/HYBRID outputs in a separate local result panel. It is not a general verified chatbot answer or a live acceptance claim. See [configuration and limitations](frameworks/node-next/README.md).
