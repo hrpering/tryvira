@@ -173,3 +173,12 @@ test("current published SDK serializes scoped evidence reads and explicit owner 
   assert.equal(calls.at(-1).url.searchParams.get("includeResult"),"true");
   // Offline transport checks only request serialization, not result access or verification.
 });
+
+
+test("every allowlisted Operator method exists in the installed npm SDK", async () => {
+  const {GROUPS, supportedOperations} = await import("../../../../skills/vira-operator/scripts/operate.mjs");
+  const expected = Object.values(GROUPS).flat().sort();
+  const installed = supportedOperations(ViraClient.prototype).map(op=>op.method).sort();
+  assert.deepEqual(installed,expected);
+  assert.equal(new Set(expected).size,expected.length);
+});
