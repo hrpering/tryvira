@@ -1,10 +1,10 @@
 # MCP integration reference
 
-**Verified npm package:** [`@tryvira/mcp`](https://www.npmjs.com/package/@tryvira/mcp) `0.1.90` (27 November 2026). The registry tarball was checked against the **99 advertised tools** in the snapshot below.
+**Historical npm artifact checkpoint:** [`@tryvira/mcp`](https://www.npmjs.com/package/@tryvira/mcp) `0.1.90` (27 November 2026). The registry tarball was checked against the **99 advertised tools** in the snapshot below.
 
 The MCP package is a separate customer-facing client with narrower coverage than the full product. The published MCP tool catalog is separate from JavaScript, Python and HTTP capabilities.
 
-**Compatibility note:** The verified published npm package `0.1.90` advertises **99 tools**; the historical source candidate `0.1.91` had matching names. Current maintained source declares `0.1.105`; see [source capability notes](../source-capability-update.md). Historical parity does not establish the current installed catalog or live hosted schema/authority. See the [source/npm comparison](../mcp-surface-parity.md). The snapshot does not prove a deployed hosted endpoint.
+**Compatibility note:** The verified published npm package `0.1.90` advertises **99 tools**; the historical source candidate `0.1.91` had matching names. Current maintained source and registry metadata confirm `0.1.105`; see [source capability notes](../source-capability-update.md). Historical parity does not establish the current installed catalog or live hosted schema/authority. See the [source/npm comparison](../mcp-surface-parity.md). The snapshot does not prove a deployed hosted endpoint.
 
 ## Discover what the installed server supports
 
