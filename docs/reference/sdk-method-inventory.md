@@ -22,7 +22,7 @@ Inbox and Conflict tools appear in the verified 0.1.105 catalog; dedicated Optim
 | Read run evidence | `vira-task-runs`, `vira-traces` | `get_task_run_evidence` | `getTaskRunEvidence` (optional includeResult, authorized owner only) | `get_task_run_evidence` (no includeResult argument) |
 | Persist a Compound plan | `vira-task-runs` | `list_compound_task_plans`, `save_compound_task_plan`, `get_compound_task_plan` | `listCompoundTaskPlans`, `saveCompoundTaskPlan`, `getCompoundTaskPlan` | `list_compound_task_plans`, `save_compound_task_plan`, `get_compound_task_plan` |
 | Read rated usage | `vira-traces` | `get_ai_usage_reconciliation` | `getAIUsageReconciliation` | `get_ai_usage_reconciliation` |
-| Queue approved SINGLE host action | `vira-task-runs`, `vira-runtime` | `queue_task_run_host_dispatch` | Use separately documented host integration; do not guess a method | Same |
+| Queue approved SINGLE host action | `vira-task-runs`, `vira-runtime` | `queue_task_run_host_dispatch` | `queueTaskRunHostDispatch(input)` | `queue_task_run_host_dispatch(...)` |
 | Managed model completion | `vira-integrate-app` | `execute_managed_chat` | `executeManagedChat` | `execute_managed_chat` |
 
 A route decision is not runtime admission. Pack installation is not release. A queued evaluation is not a PASS. A completed TaskRun is not a post-model verified answer. Each must be read back independently. The four child execution modes are SINGLE, STRATEGY, COMPOUND and HYBRID; AUTO selects a mode according to server eligibility.
