@@ -44,6 +44,7 @@ Do not invent a `stateVersion` for continuation. A routed task is not proof of a
 | Operation | Python source signature | Boundary |
 | --- | --- | --- |
 | Run evidence | `get_task_run_evidence(task_run_id)` | Evidence only; no JS-style includeResult option in the inspected Python signature. |
+| TaskRun history | `list_task_runs(limit=50, cursor=None)` | Authorized department history; unlike JS, this signature has no session filter pair. A partial result without a cursor is incomplete. |
 | Compound plan | `save_compound_task_plan(plan, idempotency_key=...)`, `list_compound_task_plans(limit=100, cursor=None)`, `get_compound_task_plan(plan_id)` | Save does not execute. |
 | Strategy usage | `get_ai_usage_reconciliation(execution_id)` | Read-only; not billing settlement. |
 | Inbox | `list_inbox(limit=..., cursor=..., search=...)`, `read_notification_updates(after_id="latest", count=32)`, `mark_inbox_read(notification_id, idempotency_key=...)` | Mark-read is a write. |
