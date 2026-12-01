@@ -36,6 +36,7 @@ These are test prompts, not guaranteed routing outcomes. Actual selection depend
 | Propose route | `resolveTaskRun` | `resolve_task_run` |
 | Request admission | `startTaskRun` | `start_task_run` |
 | Read persisted run | `getTaskRun` | `get_task_run` |
+| Read scoped evidence (if installed) | `getTaskRunEvidence` | `get_task_run_evidence` |
 | Read events | `listTaskRunEvents` | `list_task_run_events` |
 | Continue | `continueTaskRun` | `continue_task_run` |
 | Retry | `retryTaskRun` | `retry_task_run` |
@@ -56,12 +57,17 @@ const vira = new ViraClient({
 });
 
 const input = "Summarize the incident and propose next steps";
-const result = await vira.resolveTaskRun({ input, requestedMode: "AUTO" });
-const decision = result?.body?.route;
+const aiSystemId = process.env.VIRA_AI_SYSTEM_ID;
+if (!aiSystemId || process.env.VIRA_CONFIRM_BILLABLE_ROUTING !== "yes") {
+  throw new Error("Authorize the routing budget and configure a real AI System first");
+}
+const result = await vira.resolveTaskRun({ input, aiSystemId, requestedMode: "AUTO" });
+const body = result?.body;
+const decision = typeof body?.route === "object" ? body.route : body;
 
 if (decision?.route === "ROUTED") {
   console.log("Proposed mode:", decision.mode);
-  // No execution has been authorized or completed by this read.
+  // No TaskRun has been admitted by this proposal; remote inference may consume AI credits.
 } else {
   console.log("Route not selected:", decision?.route ?? "UNKNOWN");
 }
@@ -82,4 +88,4 @@ The host owns tool execution and its authorization. Child tasks must not inherit
 
 `STRATEGY` is **one task with multiple steps**. `COMPOUND` is **multiple distinct governed tasks**. `HYBRID` combines SINGLE and STRATEGY children. `AUTO` is a selection request. None substitutes for the separate Pack evaluation, approval, release and runtime authority rules.
 
-The 99-name published MCP snapshot includes `resolve_task_run`, `start_task_run`, `get_task_run`, `get_task_run_evidence`, `list_task_run_events`, `continue_task_run`, `retry_task_run` and `cancel_task_run`. Discover live names, exact schemas and authority before use. Admission requires a real scoped AI System ID (`aiSystemId`); routing alone is not admission. Availability in Studio and raw HTTP must be verified from the customer's public contracts. See [capability map](capability-map.md) and [developer checklist](developer-checklist.md).
+The 99-name published MCP snapshot includes `resolve_task_run`, `start_task_run`, `get_task_run`, `get_task_run_evidence`, `list_task_run_events`, `continue_task_run`, `retry_task_run` and `cancel_task_run`. Discover live names, exact schemas and authority before use. Routing and admission should bind a real scoped AI System ID (`aiSystemId`); remote routing may consume AI credits. Routing alone is not admission. Availability in Studio and raw HTTP must be verified from the customer's public contracts. See [capability map](capability-map.md) and [developer checklist](developer-checklist.md).
