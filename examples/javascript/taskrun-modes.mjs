@@ -6,7 +6,7 @@
  * The script sends no synthetic "successful" receipts.
  *
  * Run from examples/javascript after npm install:
- *   VIRA_API_URL=... VIRA_API_KEY=... node taskrun-modes.mjs AUTO
+ *   VIRA_API_URL=... VIRA_API_KEY=... VIRA_AI_SYSTEM_ID=... VIRA_CONFIRM_BILLABLE_ROUTING=yes node taskrun-modes.mjs AUTO
  *
  * To request a real admission, explicitly set:
  *   VIRA_CONFIRM_TASKRUN_START=yes
@@ -25,6 +25,7 @@ if (process.argv.includes("--help")) {
     "  VIRA_TASKRUN_HOST_CAPABILITIES, VIRA_TASKRUN_HYBRID_PLAN_JSON,",
     "  VIRA_TASKRUN_COMPOUND_PLAN_ID, VIRA_READ_TASKRUN_EVIDENCE=yes",
     "Default: routing proposal only; NO task execution requested.",
+    "Routing requires VIRA_CONFIRM_BILLABLE_ROUTING=yes after scope/budget authorization.",
     "To request admission: VIRA_CONFIRM_TASKRUN_START=yes, VIRA_AI_SYSTEM_ID (real scoped AI System; authorized test scope only).",
   ].join("\n"));
   process.exit(0);
@@ -73,6 +74,9 @@ const vira = new ViraClient({
   apiKey: process.env.VIRA_API_KEY,
 });
 
+if (process.env.VIRA_CONFIRM_BILLABLE_ROUTING !== "yes") {
+  throw new Error("Routing may consume AI credits; set VIRA_CONFIRM_BILLABLE_ROUTING=yes after authorizing the scope and budget");
+}
 const proposal = await vira.resolveTaskRun(routeRequest);
 const body = proposal?.body;
 const decision = body?.route && typeof body.route === "object" ? body.route : body;
