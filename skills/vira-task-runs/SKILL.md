@@ -45,7 +45,7 @@ Use an isolated development scope when available. Production use remains subject
 
 The public JS/Python mode runners demonstrate routing, optional admission and one readback, **not child completion polling, provider invocation, or final output-bound verification**. For such claims use a separately connected acceptance runner with real evidence.
 
-Standalone `.skill` archives include `references/repo/examples/javascript/taskrun-modes.mjs` and `references/repo/examples/python/taskrun_modes.py`. Install the actual published SDK in the execution environment; these runners do not bundle package binaries or credentials.
+Standalone `.skill` archives include `references/repo/examples/javascript/taskrun-modes.mjs` and `references/repo/examples/python/taskrun_modes.py`; the corresponding standalone `taskrun-evidence.mjs` and `taskrun_evidence.py` readers are included as well. Install the actual published SDK in the execution environment; these runners do not bundle package binaries or credentials.
 
 ## Source-supported evidence and dispatch
 
