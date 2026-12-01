@@ -129,6 +129,7 @@ node 09-release-pack.mjs
 # Resolve only after the Pack has registered the task and its release is eligible.
 node 04-semantic-resolve.mjs
 # Confirm VIRA_CONNECTION_ID is a real eligible, authorized host connection.
+export VIRA_TASKRUN_OPERATION_ID="<unique-operation-id>" # replace once; reuse only for the same request
 export VIRA_TUTORIAL_CONFIRM_AUTO_TASKRUN=true
 node 11-auto-taskrun.mjs
 # This reports TaskRun status, not a verified provider-generated chatbot reply.
