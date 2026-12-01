@@ -32,6 +32,8 @@ Vira separates *what should happen* from *how an application runs*. You can expl
 
 ## Developer reference
 
+[Organization, AI System access and billing operations](organization-and-billing.md) · [Authentication and scope](auth-and-scope.md)
+
 - [JavaScript SDK](reference/javascript-sdk.md) · [Python SDK](reference/python-sdk.md) · [MCP](reference/mcp.md) · [OpenCode](../plugins/opencode/README.md) · [HTTP API](reference/api.md)
 - [Client capability compatibility](capability-map.md) · [Published packages](published-packages.md) · [Product availability](product-status.md)
 - [Core concepts](core-concepts.md) · [Architecture](architecture.md) · [Authoring guide](pack-authoring-guide.md)
