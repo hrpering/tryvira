@@ -59,6 +59,7 @@ Run the [route-only by default example](../../examples/javascript/taskrun-modes.
 | TaskRun history | `listTaskRuns({limit, cursor, aiSystemId, conversationId})` | For session filtering provide both IDs; paginate, do not present a partial result as complete. |
 | Persist Compound plan | `saveCompoundTaskPlan(plan, {idempotencyKey})` | Immutable scoped plan; no execution. |
 | Read Compound plan | `listCompoundTaskPlans({limit, cursor})`, `getCompoundTaskPlan(planId)` | Read-only. |
+| Queue an approved SINGLE action | `queueTaskRunHostDispatch(input)` | Exact existing approval, authenticated session and scope; queues only, never executes or creates approval. Read evidence afterwards. |
 | Strategy usage | `getAIUsageReconciliation(executionId)` | Read-only provider/credit evidence. |
 | Inbox | `listInbox({limit, cursor, search})`, `readNotificationUpdates({afterId, count})`, `markInboxRead(notificationId, {idempotencyKey})` | Mark-read changes state. |
 | Conflicts | `inspectConflicts({proposed, active, controls, id}, {idempotencyKey})`, `getConflictInspection(id)`, `resolveConflictInspection(id, status, {authorityDigest, idempotencyKey})` | Inspection persists; resolution is APPROVED or REJECTED, not release. |
@@ -68,6 +69,8 @@ Run the [route-only by default example](../../examples/javascript/taskrun-modes.
 Use the matching installed package contract (the current release version was confirmed in the registry). For credential rotation, source accepts `apiCredentialProvider` returning a Vira customer API key; the deprecated `accessTokenProvider` alias does not accept identity-provider JWTs. See [source checkpoint](../source-capability-update.md).
 
 ## Related resources
+
+- [Organization, AI System access and billing](../organization-and-billing.md)
 
 - [Published package versions](../published-packages.md)
 - [Python SDK](python-sdk.md)
