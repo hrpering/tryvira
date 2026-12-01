@@ -41,7 +41,9 @@ EXTRA_RESOURCES = {
     "vira-framework-integration": ["examples/frameworks/node-next", "skills/vira-observe/examples/event-contract.mjs"],
     "vira-task-runs": [
         "examples/javascript/taskrun-modes.mjs",
-        "examples/python/taskrun_modes.py"
+        "examples/python/taskrun_modes.py",
+        "examples/javascript/taskrun-evidence.mjs",
+        "examples/python/taskrun_evidence.py"
     ],
     "vira-full-lifecycle": [
         "examples/javascript/skill-e2e-acceptance.mjs",
