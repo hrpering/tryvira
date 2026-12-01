@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { Agent, run } from "@openai/agents";
+import { localReadbackRequest, createReadbackTickets, confirmReadbackScope, bindAdmission, readExistingTaskRun } from "./managed-result.mjs";
 
 const BASE_INSTRUCTIONS =
   "You are a customer support assistant. Give concise, accurate advice and do not claim you performed an external action.";
@@ -31,10 +32,26 @@ export function createSupportHandler({
   AgentClass = Agent,
   runAgent = run,
 }) {
+  const tickets = createReadbackTickets();
   return async function handle(request) {
     let body;
     try { body = await request.json(); }
     catch { return Response.json({ error: "EXPECTED_JSON" }, { status: 400 }); }
+
+    if (body?.action === "readback") {
+      const config = getViraConfig?.();
+      if (!config?.managedReadback || !localReadbackRequest(request)) return Response.json({error:"MANAGED_READBACK_DISABLED"}, {status:403,headers:{"Cache-Control":"no-store"}});
+      try {
+        const identity = tickets.read(body.readbackToken);
+        const vira = createVira(config);
+        const scope = await confirmReadbackScope(vira,config);
+        if (!Object.entries(scope).every(([k,v])=>identity[k]===v) || identity.aiSystemId!==config.aiSystemId) throw Error("SCOPE_MISMATCH");
+        const result = await readExistingTaskRun(vira,identity);
+        return Response.json({...result,status:result.managedResult?"MANAGED_TASKRUN_RESULT_AVAILABLE":"TASKRUN_READBACK",modelInvoked:false}, {status:200,headers:{"Cache-Control":"no-store"}});
+      } catch {
+        return Response.json({error:"MANAGED_TASKRUN_READBACK_NOT_CONFIRMED",modelInvoked:false}, {status:409,headers:{"Cache-Control":"no-store"}});
+      }
+    }
 
     const mode = body?.viraMode;
     if (mode !== "on" && mode !== "off")
@@ -71,9 +88,13 @@ export function createSupportHandler({
       const digest = identity(idempotencyKey, {...config.scope, aiSystemId: config.aiSystemId, connectionId: config.connectionId}, prompt);
       const taskRunId = "chat-taskrun-" + digest;
       const requestId = "chat-request-" + digest;
+      const conversationId = "chat-conversation-" + digest;
+      const wantsReadback = config.managedReadback === true && localReadbackRequest(request);
       try {
+        if (wantsReadback) await confirmReadbackScope(vira,config);
         const admitted = await vira.startTaskRun({
           taskRunId, requestId, aiSystemId: config.aiSystemId, input: prompt, requestedMode: "AUTO",
+          conversationId,
           ...(config.connectionId ? { connectionId: config.connectionId } : {}),
           budget: { maxChildren: 4, maxCalls: 8 },
         }, { idempotencyKey: "chat:taskrun:" + digest });
@@ -83,19 +104,23 @@ export function createSupportHandler({
             !["PLANNED", "ADMITTED", "RUNNING", "WAITING_USER", "WAITING_HOST", "WAITING_APPROVAL", "PARTIAL", "COMPLETED", "FAILED", "BLOCKED", "CANCELLED"].includes(serverRun.status)) {
           return Response.json({
             status: "TASKRUN_NOT_ADMITTED",
-            reason: admitted?.body?.reason ?? "No durable eligible task admission was confirmed.",
+            reason: "No durable eligible task admission was confirmed.",
             modelInvoked: false,
           }, { status: 409 });
         }
 
-        // TaskRun is asynchronous. The current published API provides
-        // execution status/child receipts but not a verified provider
-        // final-answer handoff. Do NOT run the model from this route
-        // and bypass canonical post-model verification.
+        // TaskRun is asynchronous. The explicit local viewer reads existing
+        // managed COMPOUND/HYBRID results only; no general final-answer handoff.
+        let readbackToken, readbackUnavailable=false;
+        if (wantsReadback) {
+          const expected = {...config.scope,taskRunId,requestId,conversationId,aiSystemId:config.aiSystemId,mode:serverRun.mode};
+          try { readbackToken = tickets.issue(bindAdmission(admitted,expected)); }
+          catch { readbackUnavailable=true; }
+        }
         let persistedRun = serverRun;
         try {
           const read = await vira.getTaskRun(taskRunId);
-          if (read?.body?.taskRun?.taskRunId === taskRunId) persistedRun = read.body.taskRun;
+          if (read?.status === 200 && read?.body?.taskRun?.taskRunId === taskRunId && read.body.taskRun.mode===serverRun.mode && ["PLANNED","ADMITTED","RUNNING","WAITING_USER","WAITING_HOST","WAITING_APPROVAL","PARTIAL","COMPLETED","FAILED","BLOCKED","CANCELLED"].includes(read.body.taskRun.status)) persistedRun = read.body.taskRun;
         } catch { /* readback can be unavailable; do not invent completion */ }
         const status = persistedRun.status;
         const runtimeCheck = body.showRuntimeCheck ? {
@@ -112,9 +137,11 @@ export function createSupportHandler({
           modelInvoked: false,
           taskRun: { id: taskRunId, status, selectedMode: persistedRun.mode },
           runtimeCheck,
+          ...(readbackToken ? {readbackToken} : {}),
+          ...(readbackUnavailable ? {readbackUnavailable:true} : {}),
           observation: { state: "server_owned_taskrun" },
-          note: "No verified provider/chatbot output is available from the public TaskRun contract. This sample does not bypass the canonical verification boundary.",
-        }, { status: 202 });
+          note: "General verified chatbot output is not established. An enabled local viewer can separately read a completed managed result.",
+        }, { status: 202, headers: {"Cache-Control":"no-store"} });
       } catch {
         return Response.json({ error: "VIRA_TASKRUN_ADMISSION_FAILED", modelInvoked: false }, { status: 502 });
       }

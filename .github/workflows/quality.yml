@@ -59,13 +59,8 @@ jobs:
           test ! -d "$INSTALL_DIR/.agents/skills/vira-operator"
           echo "ONE_INSTALLED_ROOT_SKILL_PASS (nested specialist source files may be included as references)"
 
-      - name: Probe separately distributed OpenCode plugin (informational)
-        run: |
-          if npm view @tryvira/opencode version --json --fetch-retries=1 --fetch-timeout=15000; then
-            echo "OpenCode npm release found. Plugin source is not included in public repo."
-          else
-            echo "OpenCode plugin npm publication not established; the public repo offers integration guidance only."
-          fi
+      - name: Verify published OpenCode package export files
+        run: node scripts/verify-opencode-artifact.mjs
 
       - name: Package and independently verify all 28 Agent Skills
         run: |

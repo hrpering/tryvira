@@ -24,7 +24,7 @@ Identify framework, server-side AI invocation point, streaming/tool-call structu
 ## Implementation details
 
 1. Find actual host request → provider/tool → response boundary. Connect an AI System via the selected SDK and retain server-issued IDs, scope, trace and idempotency.
-2. For ON, use `startTaskRun({taskRunId,requestId,input,requestedMode:"AUTO",connectionId,budget},{idempotencyKey})`, then `getTaskRun`. Mode selection and host capability must be **server-controlled**, not an invented client grant.
+2. For ON, use `startTaskRun({taskRunId,requestId,aiSystemId,input,requestedMode:"AUTO",connectionId,budget},{idempotencyKey})`, then `getTaskRun`. Use real scoped aiSystemId and connectionId; remote routing may consume credits. Mode selection and host capability must be **server-controlled**, not an invented client grant.
 3. Do not call the provider from the ON handler just because TaskRun is `COMPLETED`. Require the same released revision, actual provider output, post-model verification and receipt/output digest before labeling an answer verified.
 4. Negatives: unresolved task, wrong tenant, missing release, stale capability, incomplete child or unavailable verifier must not silently fallback.
 [Canonical TaskRun](https://github.com/hrpering/tryvira/blob/main/docs/canonical-taskrun.md) · [Current Next.js boundary](https://github.com/hrpering/tryvira/blob/main/examples/frameworks/node-next/src/support-handler.mjs).

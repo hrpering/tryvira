@@ -54,7 +54,6 @@ A **routing proposal** is not admission. **ADMITTED** is not COMPLETED. **COMPLE
 The current public npm SDK defines `startTaskRun`, `getTaskRun` and `listTaskRunEvents`. Calling the server's TaskRun admission normally lets the backend perform semantic and mode selection. No separate direct projection call is needed in the chatbot.
 
 ```js
-import { randomUUID } from "node:crypto";
 import { ViraClient } from "@tryvira/sdk";
 
 const vira = new ViraClient({
@@ -63,7 +62,9 @@ const vira = new ViraClient({
   failureMode: "throw",
 });
 
-const suffix = randomUUID();
+// Persist one operation identity in your app before a retryable request.
+const suffix = process.env.VIRA_TASKRUN_OPERATION_ID;
+if (!suffix || !/^[A-Za-z0-9._-]{1,80}$/.test(suffix)) throw new Error("Set a stable operation ID");
 const taskRunId = "task-run-" + suffix;
 const requestId = "request-" + suffix;
 const admission = await vira.startTaskRun({
@@ -76,15 +77,23 @@ const admission = await vira.startTaskRun({
   budget: { maxChildren: 4, maxCalls: 8 },
 }, { idempotencyKey: "task-run:start:" + requestId });
 
-// An accepted run is asynchronous. Read actual persisted state.
+// Require the actual server admission; a route-only response is not a run.
+if (admission?.status !== 201 || admission?.body?.proposalOnly === true || admission?.body?.taskRun?.taskRunId !== taskRunId) {
+  throw new Error("TASKRUN_ADMISSION_NOT_CONFIRMED");
+}
 const state = await vira.getTaskRun(taskRunId);
-console.log(state?.body?.taskRun?.status);
+if (state?.status !== 200 || state?.body?.taskRun?.taskRunId !== taskRunId) throw new Error("TASKRUN_READBACK_NOT_CONFIRMED");
+console.log(state.body.taskRun.status);
 // Do not assume the server returned a chatbot answer or a post-model verifier receipt.
 ```
 
 `aiSystemId` is required for admission and must identify a real authorized AI System, never a placeholder or model-selected identity. `connectionId` must identify a real scoped connection if the host requires one; **caller-declared host capability arrays do not grant authority**. The server must use verified connection/capability attestations.
 
-For a guarded runnable route tester see [JavaScript](../examples/javascript/taskrun-modes.mjs) and [Python](../examples/python/taskrun_modes.py). For the updated **AUTO TaskRun chat-admission** example, see [Next.js](../examples/frameworks/node-next/README.md).
+For a guarded runnable route tester see [JavaScript](../examples/javascript/taskrun-modes.mjs) and [Python](../examples/python/taskrun_modes.py). For the updated **AUTO TaskRun chat-admission and optional local managed result viewer** example, see [Next.js](../examples/frameworks/node-next/README.md).
+
+## Inspect current source evidence contracts
+
+When supported by the installed public client, `getTaskRunEvidence(taskRunId)` / `get_task_run_evidence(task_run_id)` / MCP `get_task_run_evidence` returns authorized execution evidence separately from status and events. It can expose child receipts, exact Strategy usage and SINGLE completion evidence. Do not infer output-bound verification from the existence of this envelope. The optional root commercial usage preview is not an invoice or entitlement. An approved SINGLE host action can be queued through `queue_task_run_host_dispatch` only if advertised and bound to an existing exact human approval; queue admission is not action execution. See [source capability notes](source-capability-update.md).
 
 ## What the application should do with statuses
 

@@ -1,6 +1,6 @@
 # Marketing Agent: Pack lifecycle + canonical AUTO TaskRun (advanced diagnostic exercises separate)
 
-This tutorial uses the published `@tryvira/sdk` package with a regenerated lockfile pin to the current published `@tryvira/sdk@0.1.93`; the [published package index](../../docs/published-packages.md) records the current registry release. The **normal application path is AUTO TaskRun**. Pack import, materialization, evaluation and approval come first; after release use `11-auto-taskrun.mjs` for actual server-owned admission/readback. The older `06-runtime-resolve.mjs` and `07-quality-decision.mjs` are **optional low-level SDK/projection diagnostics**, not the canonical ON chatbot flow. Public access remains restricted. [Canonical path](../../docs/canonical-taskrun.md).
+This tutorial uses the published `@tryvira/sdk` package with a regenerated lockfile pin to the current published `@tryvira/sdk@0.1.108`; the [published package index](../../docs/published-packages.md) records the current registry release. The **normal application path is AUTO TaskRun**. Pack import, materialization, evaluation and approval come first; after release use `11-auto-taskrun.mjs` for actual server-owned admission/readback. The older `06-runtime-resolve.mjs` and `07-quality-decision.mjs` are **optional low-level SDK/projection diagnostics**, not the canonical ON chatbot flow. Public access remains restricted. [Canonical path](../../docs/canonical-taskrun.md).
 
 ## Behavior source and evaluation
 
@@ -129,6 +129,7 @@ node 09-release-pack.mjs
 # Resolve only after the Pack has registered the task and its release is eligible.
 node 04-semantic-resolve.mjs
 # Confirm VIRA_CONNECTION_ID is a real eligible, authorized host connection.
+export VIRA_TASKRUN_OPERATION_ID="<unique-operation-id>" # replace once; reuse only for the same request
 export VIRA_TUTORIAL_CONFIRM_AUTO_TASKRUN=true
 node 11-auto-taskrun.mjs
 # This reports TaskRun status, not a verified provider-generated chatbot reply.

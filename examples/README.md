@@ -4,18 +4,23 @@
 | --- | --- |
 | [TaskRun modes: JS](javascript/taskrun-modes.mjs) | route-only by default for SINGLE, STRATEGY, COMPOUND, HYBRID and AUTO; optional live admission with server-returned state |
 | [TaskRun modes: Python](python/taskrun_modes.py) | same five choices with Python's published client; route-only by default |
+| [TaskRun evidence: JS](javascript/taskrun-evidence.mjs) · [Python](python/taskrun_evidence.py) | read existing scoped evidence, safe status and reconciliation summary; no new routing or admission |
 | [Structured dual-prompt scenario fixtures](scenarios/README.md) | 12 synthetic tasks, 24 copyable prompts, behavior checks and negative cases; schema tested offline |
 | [Use-case prompts by complexity](../docs/use-cases.md) | 12 beginner-to-advanced scenarios and negative cases; these are not runnable integrations |
 | [JavaScript lifecycle walkthrough](javascript/end-to-end-lifecycle.mjs) | connect, capability discovery, evidence, Task/Point authoring, and semantic/runtime separation; the optional Pack section is a partial lifecycle skeleton |
 | [Agent-first operational walkthrough](agent-first/README.md) | Skills choose lifecycle stages; installed MCP or JS/Python SDK performs server-authorized operations; no fake live receipts |
-| [JavaScript](javascript/) | `@tryvira/sdk` `0.1.93` (current example) connect/observe, capability discovery, canonical authoring, runtime and response quality |
-| [Python](python/) | `tryvira-sdk` `0.1.75` integration + response quality |
+| [JavaScript](javascript/) | `@tryvira/sdk` `0.1.108` (current example) connect/observe, capability discovery, canonical authoring, runtime and response quality |
+| [Python](python/) | `tryvira-sdk` `0.1.88` integration + response quality |
 | [Semantic + runtime](semantic-runtime/) | semantic selection followed by governed runtime resolution |
-| [MCP](mcp/) | `@tryvira/mcp` `0.1.90` host configuration, live tool discovery, semantic/runtime resolution, basic authoring, and Teach evidence/proposal creation |
+| [MCP](mcp/) | `@tryvira/mcp` `0.1.105` host configuration, live tool discovery, semantic/runtime resolution, basic authoring, and Teach evidence/proposal creation |
 | [Marketing Pack](packs/marketing-starter/) | 26 evaluated-design scenarios, budget-aware marketing launch behavior and governed materialization/evaluation/release |
 | [Strategy integration](strategy/) | references to the published SDK/API contracts |
 
 See also the [Observe → Signal → Teach → runtime verification walkthrough](observe-signal-verify/README.md). This walkthrough describes the supported lifecycle; no live service run is included.
+
+## Newer source capability checkpoints
+
+See [source capability notes](../docs/source-capability-update.md) for TaskRun evidence, approved SINGLE host dispatch, Compound plan persistence and managed usage. The JS/Python mode runners can optionally read TaskRun evidence when the installed client exposes the method; this is not a verified final chatbot response. Example dependency pins and lockfiles are regenerated from the verified public releases; installed capability checks remain necessary. Remote routing may consume AI credits; use a real authorized AI System and VIRA_CONFIRM_BILLABLE_ROUTING=yes only after scope/budget authorization.
 
 ## Evidence-first integration sequence
 
@@ -53,3 +58,5 @@ Every example directory includes a copy/paste English prompt for a coding agent.
 prompts require contract discovery, scoped credentials, real receipts, negative-path
 tests, and explicit approval before release; they are not instructions to fabricate
 success or bypass Vira authority.
+
+The Next.js example optionally reads owner-scoped completed managed COMPOUND/HYBRID outputs in a separate local result panel. It is not a general verified chatbot answer or a live acceptance claim. See [configuration and limitations](frameworks/node-next/README.md).

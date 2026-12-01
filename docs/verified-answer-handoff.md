@@ -1,6 +1,6 @@
 # Required contract: verified chatbot response from canonical TaskRun
 
-**Status: proposed integration requirement, not a published API schema.** These are the minimum evidence requirements for the provider, backend and public SDK before a customer chatbot may display an ON answer as *verified by Vira*. No new endpoint or payload fields are claimed to exist.
+**Status: final-answer acceptance requirements, not a universal published API schema.** These are the minimum evidence requirements for the provider, backend and public SDK before a customer chatbot may display an ON answer as *verified by Vira*. No new endpoint or payload fields are claimed to exist.
 
 For the actual verifier stages, supported check formats, extension requirements and failure policies, see [Runtime verification](runtime-verification.md). For evidence intake, see [Observe](observe.md) and [Signals](signals.md).
 
@@ -9,6 +9,10 @@ For the actual verifier stages, supported check formats, extension requirements 
 The public SDK can admit and inspect an AUTO TaskRun. The server can persist task/mode and child receipts. A `COMPLETED` TaskRun on its own does **not** demonstrate a real provider-generated final answer or a post-model verification of that exact answer against the released behavior.
 
 The [Next.js sample](../examples/frameworks/node-next/README.md) deliberately returns HTTP 202 with real TaskRun state until the full handoff is exposed. It does not send a raw projection directly to the model.
+
+## Current source result readback
+
+The inspected JavaScript source exposes `getTaskRunEvidence(taskRunId, {includeResult:true})` for an authenticated run owner's completed result. In the OpenCode source, managed COMPOUND/HYBRID outputs are verified against the terminal checkpoint and child evidence before delivery. V1 may deliver a noReply notice; V2 has an explicit read-only TUI result viewer, not native transcript insertion. Python and MCP evidence calls do not expose this includeResult option in their inspected contracts. This is source evidence, not proof that the pinned public Next.js sample can deliver verified ON output. Do not equate a terminal managed result with a universal post-model PASS. See [source checkpoint](source-capability-update.md).
 
 ## Evidence that must be bound together
 
@@ -55,3 +59,7 @@ The **backend** must persist and bind provider and verification evidence; the **
 Only after the real interface exists and has been tested against a provisioned eligible tenant should the sample's `TASKRUN_ACCEPTED_PENDING_VERIFIED_CHAT_RESPONSE` become a verified ON answer.
 
 [Canonical AUTO TaskRun](canonical-taskrun.md) · [Runtime](runtime.md) · [Verification matrix](example-verification.md)
+
+## Local Next.js managed execution result viewer
+
+The [Next.js sample](../examples/frameworks/node-next/README.md) has an explicitly enabled, loopback-only owner readback flow for completed COMPOUND/HYBRID runs. It uses the published JS SDK's evidence result, matches current run and child evidence, and displays returned outputs separately. It does not execute locally, add a synthetic assistant message or claim a universal post-model PASS. SINGLE/STRATEGY and missing or inconsistent evidence remain status-only. End-user authentication and a general verified chatbot response contract remain separate requirements.

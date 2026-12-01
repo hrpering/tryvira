@@ -18,12 +18,12 @@ Never commit real values.
 
 ## API authentication
 
-The SDK uses the API key as a bearer credential when configured.
+Use a Vira customer API key, not an identity-provider OAuth access token or a Studio session cookie. The maintained SDK sends the customer API key in `x-vira-api-key`. Prefer the installed SDK for credential handling; legacy bearer compatibility is not a reason to substitute an identity token.
 
 Raw HTTP pattern:
 
 ```http
-Authorization: Bearer <api-key>
+x-vira-api-key: <customer-api-key>
 Content-Type: application/json
 Idempotency-Key: <stable-key-for-retryable-mutation>
 ```
@@ -35,10 +35,15 @@ Vira uses:
 - `organizationId`
 - `projectId`
 - `environmentId`
+- `organizationUnitId` when the project or operation requires an active department membership
 
-Client-supplied scope must match the scope permitted by the credential.
+Client-supplied scope must match the scope permitted by the credential. Set `VIRA_ORGANIZATION_UNIT_ID` for hosts requiring an active department selection. AI System grants and organization billing permissions are separate; a department role is not organization-wide access. Inspect granted capability before a write or provider-backed operation.
 
 Do not use client-provided IDs to bypass credential scope.
+
+## Rotating API keys
+
+In supported SDK versions, JS `apiCredentialProvider: async () => key` and Python `api_credential_provider=lambda: key` obtain the current Vira API key from the application's secret manager. The older `accessTokenProvider` / `access_token_provider` aliases have the same API-key contract. Never print the returned key or expose it in browser code. Use HTTPS for customer deployments.
 
 ## Idempotency
 
@@ -59,3 +64,5 @@ Date.now() used for every retry
 ```
 
 A retry should identify the same logical mutation, not accidentally create a second one.
+
+See [organization and billing operations](organization-and-billing.md) for department access, workspace authority, notification configuration and usage inspection.

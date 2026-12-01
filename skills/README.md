@@ -51,6 +51,8 @@ For JavaScript/Python/MCP TaskRun workflows, the root Skill discovers the instal
 
 ## Default: agent-first operations
 
+See the [2 December source capability checkpoint](../docs/source-capability-update.md) for SDK/MCP differences, evidence readback and approved SINGLE dispatch. The root Skill remains self-contained, and installed package/tool discovery takes precedence.
+
 Prefer `vira-mcp` and the task-specific Skill when the host exposes the Vira MCP server; discover the live tool schema. For unavailable MCP operations, use `vira-operator` with the customer's installed `@tryvira/sdk`, or the supported Python SDK in Python projects. Both paths use Vira's canonical scope, authority and real server readback; switching surfaces never bypasses a denied operation. See the [common operation flow](../docs/agent-first-operation-flow.md). Studio-only operations remain listed as gaps instead of being faked. See the [Studio-less parity ledger](../docs/agent-skills/studio-less-parity.md).
 
 ~~~bash

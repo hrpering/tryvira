@@ -20,7 +20,7 @@ Uzman Skill'ler gelişmiş referanslar olarak korunuyor. OpenCode entegrasyonu i
 
 ## Paket ve entegrasyon durumu
 
-[Yayımlanmış paketler ve kaynak adayları](docs/published-packages.md) ayrı izlenir. MCP'nin kayıtlı 99 araç adı canlı sunucu yetkisi veya doğrulanmış çalışma garantisi değildir. İlk entegrasyonda [salt okunur MCP istemcisi](examples/frameworks/mcp-client/README.md) ve [AUTO TaskRun örnekleri](examples/README.md) ile başlayın.
+[Yayımlanmış paketler ve kaynak sürümleri](docs/published-packages.md) ayrı izlenir. MCP 0.1.105 sürümünün npm paketinde 102 araç doğrulandı; bu katalog canlı sunucu yetkisi veya çalışma garantisi değildir. [2 Aralık kaynak yetenekleri ve sürüm farkları](docs/source-capability-update.md) ayrı izlenir. İlk entegrasyonda [salt okunur MCP istemcisi](examples/frameworks/mcp-client/README.md) ve [AUTO TaskRun örnekleri](examples/README.md) ile başlayın.
 
 ## Yasal belgeler
 

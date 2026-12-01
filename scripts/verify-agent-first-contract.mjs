@@ -1,6 +1,6 @@
 // Public-docs contract checks only; never claims a live Vira tenant, provider or release.
 import assert from "node:assert/strict";
-import { buildInspectionInput } from "../examples/frameworks/mcp-client/inspection-input.mjs";
+import { buildInspectionInput, discoverTools } from "../examples/frameworks/mcp-client/inspection-input.mjs";
 import { readFile } from "node:fs/promises";
 
 const read = p => readFile(new URL("../" + p, import.meta.url), "utf8");
@@ -16,6 +16,16 @@ const [mcp, inventory, guide, skill, operator, mcpClient, mcpExample, jsManifest
   "examples/python/README.md", "examples/python/taskrun_modes.py",
 ].map(read));
 
+const publishedCatalog = JSON.parse(await read("docs/reference/mcp-published-tools.json"));
+const canonicalNames = new Set(publishedCatalog.tools.map(tool=>tool.name));
+// Parse only MCP columns, not SDK names or explicitly identified historical aliases.
+for (const [label,content,column] of [["shared operation flow",guide,2],["SDK inventory",inventory,3],["agent-first example",mcpExample,3]]) {
+  for (const line of content.split("\n").filter(line=>line.startsWith("|"))) {
+    const cell=(line.split("|")[column]??"").replace(/\(older alias:[^)]*\)/g,"");
+    if (/not promoted|absent from the current snapshot/.test(cell)) continue;
+    for(const match of cell.matchAll(/`([a-z][a-z_]+)`/g)) assert.ok(canonicalNames.has(match[1]),label+": unadvertised MCP tool "+match[1]);
+  }
+}
 const sdkVersion = versions.npm["@tryvira/sdk"];
 const mcpVersion = versions.npm["@tryvira/mcp"];
 const pythonVersion = versions.pypi["tryvira-sdk"];
@@ -47,6 +57,26 @@ assert.throws(()=>buildInspectionInput(discoveredScopeTool,"[]",fixtureEnv),/JSO
 assert.throws(()=>buildInspectionInput({...discoveredScopeTool,name:"release_pack"},"{}",fixtureEnv),/read-only/);
 assert.throws(()=>buildInspectionInput({...discoveredScopeTool,annotations:{readOnlyHint:false}},"{}",fixtureEnv),/read-only/);
 assert.throws(()=>buildInspectionInput({...discoveredScopeTool,inputSchema:null},"{}",fixtureEnv),/schema/);
+const evidenceTool={name:"get_task_run_evidence",annotations:{readOnlyHint:true},inputSchema:{type:"object",properties:{taskRunId:{type:"string"}},required:["taskRunId"],additionalProperties:false}};
+assert.deepEqual(buildInspectionInput(evidenceTool,'{"taskRunId":"run-a"}',fixtureEnv),{taskRunId:"run-a"});
+assert.throws(()=>buildInspectionInput(evidenceTool,'{"taskRunId":"run-a","includeResult":true}',fixtureEnv),/Unknown argument/);
+const openSchema={...evidenceTool,inputSchema:{...evidenceTool.inputSchema,additionalProperties:true}};
+assert.throws(()=>buildInspectionInput(openSchema,'{"taskRunId":"run-a","includeResult":true}',fixtureEnv),/Unknown argument/);
+const futureResultSchema={...evidenceTool,inputSchema:{...evidenceTool.inputSchema,properties:{...evidenceTool.inputSchema.properties,includeResult:{type:"boolean"}}}};
+assert.throws(()=>buildInspectionInput(futureResultSchema,'{"taskRunId":"run-a","includeResult":true}',fixtureEnv),/outside the read-only/);
+assert.throws(()=>buildInspectionInput(evidenceTool,'{"taskRunId":" "}',fixtureEnv),/Invalid identifier/);
+assert.throws(()=>buildInspectionInput({...evidenceTool,name:"queue_task_run_host_dispatch"},'{"taskRunId":"run-a"}',fixtureEnv),/read-only/);
+assert.throws(()=>buildInspectionInput({...evidenceTool,name:"execute_managed_chat"},'{}',fixtureEnv),/read-only/);
+const paginationCalls=[];
+const paginated=await discoverTools({listTools:async args=>{
+  paginationCalls.push(args);
+  return args.cursor ? {tools:[{name:"get_task_run_evidence"}]} : {tools:[{name:"get_scope"}],nextCursor:"page-2"};
+}});
+assert.deepEqual(paginationCalls,[{},{cursor:"page-2"}]);
+assert.deepEqual(paginated.map(t=>t.name),["get_scope","get_task_run_evidence"]);
+await assert.rejects(()=>discoverTools({listTools:async()=>({tools:[],nextCursor:"same"})}),/CURSOR_INVALID/);
+await assert.rejects(()=>discoverTools({listTools:async()=>({tools:[{name:"get_scope"},{name:"get_scope"}]})}),/DUPLICATE_OR_INVALID/);
+await assert.rejects(()=>discoverTools({listTools:async()=>({tools:[],nextCursor:"more"})},1),/PAGE_LIMIT/);
 assert.match(mcpExample, /MCP.*JavaScript.*Python/s);
 assert.match(operator, /do not retry a denial/);
 assert.match(skill, /never.*retry.*denial|never.*authorization denial/i);

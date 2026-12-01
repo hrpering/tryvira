@@ -28,8 +28,8 @@
       </a>
     </td>
     <td align="center">
-      <a href="https://badge.socket.dev/npm/package/@tryvira/sdk/0.1.93">
-        <img src="https://badge.socket.dev/npm/package/@tryvira/sdk/0.1.93" alt="Socket security badge for @tryvira/sdk 0.1.93" height="72" />
+      <a href="https://badge.socket.dev/npm/package/@tryvira/sdk/0.1.108">
+        <img src="https://badge.socket.dev/npm/package/@tryvira/sdk/0.1.108" alt="Socket security badge for @tryvira/sdk 0.1.108" height="72" />
       </a>
     </td>
     <td align="center">
@@ -64,7 +64,7 @@ Ask your coding agent: **“Connect my AI application, build a Behavior Pack, ev
 
 ## Package and integration status
 
-The last recorded registry versions and newer maintained source candidates are tracked separately in the [package status](docs/published-packages.md). MCP's 99-name published snapshot is a discovery reference, not a hosted authorization or verification claim. Start with the [read-only MCP client](examples/frameworks/mcp-client/README.md) or the [AUTO TaskRun examples](examples/README.md).
+The [package status](docs/published-packages.md) records current SDK, MCP, Python and OpenCode releases. MCP 0.1.105 has 102 advertised tools in the verified npm artifact; the [catalog](docs/mcp-surface-parity.md) is not a hosted authorization or verification claim. See the [2 December source capability update](docs/source-capability-update.md) for current client-source contracts and evidence boundaries. Start with the [read-only MCP client](examples/frameworks/mcp-client/README.md) or the [AUTO TaskRun examples](examples/README.md).
 
 ## The problem
 

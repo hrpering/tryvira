@@ -3,10 +3,10 @@
 Use the [MCP client example](../frameworks/mcp-client/README.md) for a runnable stdio host, or copy [the generic host configuration](client-config.example.json) into the format supported by your MCP client.
 
 ```bash
-npx -y @tryvira/mcp@0.1.90
+npx -y @tryvira/mcp
 ```
 
-The configuration is an **illustrative template** with placeholders only. Supply the actual `VIRA_API_URL`, `VIRA_API_KEY` and scoped identifiers through the host's trusted secret mechanism. The API URL is a deployment root, not a Studio URL. Keep real credentials out of source control.
+The unpinned command resolves the registry release at installation; the checked-in sample config retains its previously tested pin. The configuration is an **illustrative template** with placeholders only. Supply the actual `VIRA_API_URL`, `VIRA_API_KEY` and scoped identifiers through the host's trusted secret mechanism. The API URL is a deployment root, not a Studio URL. When the linked project requires department selection, configure `VIRA_ORGANIZATION_UNIT_ID`. For bounded API latency use the installed MCP timeout option, not an unrestricted retry loop. Keep real credentials out of source control.
 
 After `initialize`, call **live** `tools/list`. The installed MCP version exposes tool families for AI Systems/Connections, Tasks, Programs, Strategies, Pack import/install/evaluate/approval/release, Teach, Signals, evaluations, TaskRuns, traces and host authorization. The precise list, tool schemas and permission availability must be discovered at runtime; no stale count or other surface's method signature is authoritative.
 

@@ -6,7 +6,7 @@ description: "Implement or debug a Vira integration using the published JavaScri
 
 # JavaScript / TypeScript SDK
 
-Use the actually published `@tryvira/sdk`; check the registry version before installing or pinning. The maintained source manifest declares 0.1.74 as of 21 November 2026 but that alone is not proof of npm publication. Verify method names and signatures against the public SDK reference and installed package types. Use `ViraClient`, scoped env configuration, stable idempotency keys for retried mutations, and explicit error handling. Semantic resolve is not authorization. Never invent an SDK method from another surface. For TaskRun routing and state transitions, hand off to `vira-task-runs`; Python has corresponding TaskRun methods; inspect HTTP and MCP independently.
+Use the actually published `@tryvira/sdk`; check the registry version before installing or pinning. The maintained source manifest declares 0.1.108 as of 2 December 2026 but that alone is not proof of npm publication. Verify method names and signatures against the public SDK reference and installed package types. Use `ViraClient`, scoped env configuration, stable idempotency keys for retried mutations, and explicit error handling. Semantic resolve is not authorization. Never invent an SDK method from another surface. For TaskRun routing and state transitions, hand off to `vira-task-runs`; Python has corresponding TaskRun methods; inspect HTTP and MCP independently.
 
 The inspected JavaScript source exposes canonical `connectAiSystem`, `recordUserFeedback` and `recordBusinessOutcome` plus older `connectOnce`, `feedback` and `outcome` compatibility aliases. Check the installed package types before choosing a name.
 
@@ -33,11 +33,15 @@ If the host already exposes Vira MCP, use the matching discovered tool for lifec
 
 **Canonical customer path: AUTO TaskRun.** The SDK does not forward a requested mode through the convenience helper, so use the explicit admission method below.
 
-1. JS route-only: `resolveTaskRun({input,requestedMode:"AUTO",connectionId})`. Admit only with authorization: `startTaskRun({taskRunId,requestId,aiSystemId,input,requestedMode:"AUTO",connectionId,budget},{idempotencyKey})`. Read actual `getTaskRun` and `listTaskRunEvents`.
+1. JS route-only: `resolveTaskRun({input,requestedMode:"AUTO",aiSystemId,connectionId})`. Admit only with authorization: `startTaskRun({taskRunId,requestId,aiSystemId,input,requestedMode:"AUTO",connectionId,budget},{idempotencyKey})`. Read actual `getTaskRun` and `listTaskRunEvents`.
 2. Continue/retry/cancel using the **current server stateVersion** and idempotency key; never issue a new task to get around WAITING or a timeout. `startTaskRunFromPrompt` does not forward `requestedMode`; prefer explicit `startTaskRun` when needed.
 3. Observe with actual **organizationId, projectId, environmentId**, `aiSystemId`, `connectionId`, `eventId`, consent and minimized fields. Missing any of the three scope fields fails under the published JS SDK. Use the scoped runnable example in `skills/vira-observe/examples/observe-once.mjs`. Pack: `importPack({manifest,objects})`, `installPack(packId,variablesMap)`, `evaluatePack(packId,{evaluationId:realId})`. Keep separate approval/release.
 4. Direct `resolveRuntime` and `serveBehaviorProjection` are **diagnostics only**, not normal chatbot entry points. A TaskRun `COMPLETED` status is not a provider-verified answer.
 [Runnable SDK runner](https://github.com/hrpering/tryvira/blob/main/examples/javascript/taskrun-modes.mjs) · [Verification](https://github.com/hrpering/tryvira/blob/main/docs/runtime-verification.md).
+
+## Newer source checkpoints
+
+Remote routing can consume credits: get explicit user authorization for the budget and use a real AI System. Inspect `getTaskRunEvidence(taskRunId)` when installed. Only request `{includeResult:true}` for an authorized run owner with a need to inspect content; verify terminal identity and exact evidence separately. Do not log raw results. Inspect SDK types for Compound plan save/list/read, Inbox, conflict resolution, provider-backed optimization, credit reconciliation and signal mapping. `apiCredentialProvider` must return a Vira API key, not an OAuth identity JWT. See the [SDK reference](https://github.com/hrpering/tryvira/blob/main/docs/reference/javascript-sdk.md).
 
 ## Deliverable and failure handling
 Provide compilable JS/TS matching the installed types, test command/results, and any required separate approval step. Stop on unsupported method, missing scope, or authorization denial; never substitute an API/MCP method as an SDK method.

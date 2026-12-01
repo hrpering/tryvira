@@ -6,7 +6,7 @@ description: "Call Vira public HTTP endpoints with correct authentication, scope
 
 # Vira HTTP API
 
-Use the public HTTP API reference for exact paths/methods and the API deployment base URL supplied by the user. Send the documented bearer credential and explicit scope. Use stable idempotency keys for retryable mutations. Preserve receipts/request IDs. Never infer routes from SDK method names or bypass server authorization.
+Use the public HTTP API reference for exact paths/methods and the API deployment base URL supplied by the user. Send the documented Vira customer API key (`x-vira-api-key`) and explicit scope. Do not send a Studio session or identity-provider JWT. Use stable idempotency keys for retryable mutations. Preserve receipts/request IDs. Never infer routes from SDK method names or bypass server authorization.
 
 ## Activate this skill when
 The application needs direct Vira HTTP calls or SDK support is unavailable/undesired. Do not derive route names from SDK method names.
@@ -16,7 +16,7 @@ Confirm API base URL from the user's environment, auth mechanism, organization/p
 
 ## Workflow
 1. Find the exact method, path, body, response, and error contract in the public API reference.
-2. Validate scope and construct a server-side client with bearer credentials loaded from secret storage.
+2. Validate scope and construct a server-side client with the documented API-key credential loaded from secret storage. Include active organization-unit scope when required.
 3. Set stable idempotency keys on retryable mutations; use bounded timeouts and redact sensitive request/response fields.
 4. Handle asynchronous 202 jobs by polling/reading persisted status before dependent work.
 5. Validate a request against the actual documented API using an authorized isolated non-production scope; preserve the real request ID and returned status. If no scope is available, stop at code/schema review and label the live step unverified.

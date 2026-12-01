@@ -26,7 +26,7 @@ Need exact TaskRun/child IDs, scoped release and artifact digest, host attested 
 ## Example and edge cases
 A retail assistant saying “guaranteed profit” can fail deterministic `forbidden: guaranteed profit`. Checking whether its ROAS analysis is economically correct requires an *implemented* source-aware judge, not just the string `judge: check economics`. If that extension is missing, report **UNSUPPORTED/FAIL**, never PASS.
 
-The public Next.js ON demo returns **TaskRun pending/status**, not a verified answer. The final output readback contract remains an integration requirement.
+The public Next.js ON demo returns **TaskRun pending/status**, not a verified answer. The pinned sample's output handoff remains an integration requirement. Newer JS source offers owner-scoped getTaskRunEvidence(taskRunId, {includeResult:true}); Python/MCP do not expose that option in inspected contracts. OpenCode managed results additionally bind terminal checkpoint and child evidence. None alone proves a universal post-model verifier PASS.
 
 ## Deliverable and failure handling
 Return actual verified boundaries and receipts, the checked output digest and result, unavailable verifier/host conditions and safe failure policy. If provider or post-model binding is missing, mark **not verified**. Do not invent API methods, receipts or evaluation scores.

@@ -1,11 +1,11 @@
 # Python examples
 
-These examples use `tryvira-sdk==0.1.75` and `from vira import ViraClient`.
+These examples use `tryvira-sdk==0.1.88` and `from vira import ViraClient`.
 
 ## Install and configure
 
 ```bash
-python -m pip install tryvira-sdk==0.1.75
+python -m pip install tryvira-sdk==0.1.88
 export VIRA_API_URL="https://api.example.invalid"
 export VIRA_API_KEY="<server-side-key>"
 export VIRA_ORGANIZATION_ID="<organization-id>"
@@ -25,6 +25,9 @@ example. The ingestion step requires `VIRA_ALLOW_OBSERVE=yes` and sends a synthe
 The published Python client exposes `resolve_task_run` and `start_task_run`. A route proposal is separate from an authorized execution. The new [mode tester](taskrun_modes.py) is **route-only by default**:
 
 ```bash
+export VIRA_AI_SYSTEM_ID="<actual-ai-system-id>"
+# Set only after authorizing the route scope and budget (remote routing may consume AI credits).
+export VIRA_CONFIRM_BILLABLE_ROUTING=yes
 python taskrun_modes.py AUTO
 python taskrun_modes.py SINGLE
 python taskrun_modes.py STRATEGY
@@ -32,14 +35,22 @@ python taskrun_modes.py COMPOUND
 python taskrun_modes.py HYBRID
 ```
 
-Configure `VIRA_API_URL` and `VIRA_API_KEY` for your own authorized tenant. An eligible registered Task and host capability are required; denied or unsupported routes are valid results. Starting a real task requires the actual scoped `VIRA_AI_SYSTEM_ID` plus separate explicit environment assertions for authorization and non-production scope. This example never claims a fabricated completed run.
+Configure `VIRA_API_URL` and `VIRA_API_KEY` for your own authorized tenant. An eligible registered Task and host capability are required; denied or unsupported routes are valid results. Routing requires the actual scoped AI System and explicit billable-routing consent. Starting a real task additionally requires VIRA_CONFIRM_TASKRUN_START=yes, VIRA_CONFIRM_NON_PRODUCTION=yes and a stable VIRA_TASKRUN_OPERATION_ID (reuse only for the identical logical operation). This example never claims a fabricated completed run.
 
 See [execution modes](../../docs/execution-modes.md) and the [published Python SDK method check](../../scripts/check-published-python-sdk.py).
+
+## Inspect an existing TaskRun without executing
+
+~~~bash
+VIRA_TASK_RUN_ID="<actual-task-run-id>" python taskrun_evidence.py
+~~~
+
+The reader checks the installed `get_task_run_evidence` capability and outputs only safe evidence status fields. It does not pass JS-only includeResult, start a route or claim final verification. Missing methods and wrong identity stop explicitly.
 
 ## Prompt for a coding agent
 
 ```text
-Integrate tryvira-sdk==0.1.75 into this existing Python application.
+Integrate tryvira-sdk==0.1.88 into this existing Python application.
 
 Inspect Python version, dependency files, configuration conventions, and the smallest
 integration module first. Implement a focused example using ViraClient, connect_once,
