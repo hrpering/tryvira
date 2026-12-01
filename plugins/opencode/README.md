@@ -66,7 +66,7 @@ In `enforce` mode on a capable OpenCode V2 host, the plugin can use native `perm
 - For compatible V2 hosts, the source `@tryvira/opencode/tui` export provides `/vira-result <host-task-run-host-turn:…>` in the original session and verifies scope, session and result before a local dialog. It is read-only, not automatic transcript insertion or a new model invocation. Configure it only after verifying that the installed package exports it; do not invent host config syntax.
 - Programmatic embedding may use `apiCredentialProvider` for a rotating Vira API key. Identity-provider JWTs are not Vira API credentials; JSON configuration cannot hold a callback.
 
-These newer source contracts have not been independently tested here against the published package or a live host.
+The current package is published; these host behaviors still require acceptance against the actual installed OpenCode host.
 
 ## Verification workflow
 
