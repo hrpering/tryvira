@@ -14,6 +14,8 @@ type ChatResult = {
   modelInvoked?: boolean;
   error?: string;
   note?: string;
+  readbackToken?: string;
+  managedResult?: { outputs: {nodeKey:string;semanticTaskKey:string;output:unknown}[]; finalAnswerVerified:false;clientExecutionAllowed:false };
 };
 
 export default function Home() {
@@ -24,6 +26,22 @@ export default function Home() {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
+  const [readbackToken,setReadbackToken] = useState<string>();
+  const [managedResult,setManagedResult] = useState<ChatResult["managedResult"]>();
+  async function refreshRun() {
+    if (!readbackToken || busy) return;
+    setBusy(true); setManagedResult(undefined);
+    try {
+      const response=await fetch("/api/support",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"readback",readbackToken}),cache:"no-store"});
+      const result=await response.json() as ChatResult;
+      if (!response.ok) { setNotice("Readback not confirmed. No new task or model call was requested."); return; }
+      if (result.managedResult?.clientExecutionAllowed===false && result.managedResult.finalAnswerVerified===false) {
+        setManagedResult(result.managedResult);
+        setNotice("Completed managed TaskRun result. This is not a separately verified chatbot answer.");
+      } else setNotice(`TaskRun ${result.taskRun?.selectedMode ?? ""}: ${result.taskRun?.status ?? "unknown"}. No managed result available for display.`);
+    } catch { setNotice("Readback failed. No new execution was requested."); }
+    finally { setBusy(false); }
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -34,6 +52,7 @@ export default function Home() {
     setInput("");
     setBusy(true);
     setNotice("");
+    setReadbackToken(undefined);setManagedResult(undefined);
     try {
       const response = await fetch("/api/support", {
         method: "POST",
@@ -41,7 +60,8 @@ export default function Home() {
         body: JSON.stringify({ viraMode, observe, showRuntimeCheck, messages: nextMessages.slice(-20) }),
       });
       const result = await response.json() as ChatResult;
-      if (result.answer && response.ok) setMessages([...nextMessages, { role: "assistant", content: result.answer }]);
+      if (response.ok && result.readbackToken) setReadbackToken(result.readbackToken);
+      if (result.answer && response.ok && viraMode==="off") setMessages([...nextMessages, { role: "assistant", content: result.answer }]);
       if (result.status === "TASKRUN_ACCEPTED_PENDING_VERIFIED_CHAT_RESPONSE") {
         setNotice(`AUTO TaskRun admitted (${result.taskRun?.selectedMode ?? "mode pending"}; ${result.taskRun?.status ?? "pending"}). No verified model answer was returned. TaskRun ID: ${result.taskRun?.id ?? "unknown"}. The example never bypasses runtime verification.`);
       } else if (result.status === "TASKRUN_NOT_ADMITTED") {
@@ -93,12 +113,14 @@ export default function Home() {
           </ol>
         )}
         {notice && <p className="notice" role="status">{notice}</p>}
+        {readbackToken && <button type="button" disabled={busy} onClick={refreshRun}>Read existing TaskRun</button>}
+        {managedResult && <section aria-label="Managed TaskRun result" className="notice"><strong>Managed result (not a verified chatbot answer)</strong>{managedResult.outputs.map(item=><div key={item.nodeKey}><p>{item.semanticTaskKey}</p><pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{typeof item.output==="string"?item.output:JSON.stringify(item.output,null,2)}</pre></div>)}</section>}
         <form className="composer" onSubmit={submit}>
           <label className="sr-only" htmlFor="message">Message</label>
           <textarea id="message" value={input} onChange={(event) => setInput(event.target.value)} maxLength={4000} placeholder="Ask a support question…" rows={2} required />
           <button type="submit" disabled={busy || !input.trim()}>{busy ? "Sending…" : "Send"}</button>
         </form>
-        <p className="footnote">Local-only integration sample. No tools or external actions enabled. Add application authentication and a verified answer retrieval contract before public deployment.</p>
+        <p className="footnote">Local-only integration sample. Local demo only. Managed output is shown separately and never fed back as an assistant message. Add end-user identity, authorization and rate limiting before any public deployment.</p>
       </section>
     </main>
   );
