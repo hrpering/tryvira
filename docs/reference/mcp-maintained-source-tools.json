@@ -1,14 +1,15 @@
 {
   "kind": "maintained-source-declaration",
-  "sourceVersion": "0.1.91",
-  "inspectedAt": "2026-11-27",
-  "sourceRevision": "bfbcdb93dc4275be87294dbd7d257dcc23de2800",
+  "sourceVersion": "0.1.105",
+  "inspectedAt": "2026-12-02",
+  "sourceRevision": "20918f58549752864f28414ce3e080225449dda9",
   "liveHostedVerified": false,
   "tools": [
     "accept_behavior_revision_candidate",
     "accept_teach_recommendation",
     "approve_pack",
     "archive_organization_unit",
+    "bind_pack_signal_mappings",
     "bind_project_organization_unit",
     "cancel_task_run",
     "connect_ai_system",
@@ -78,6 +79,7 @@
     "preview_organization_unit_archive",
     "queue_task_run_host_dispatch",
     "read_control_api",
+    "read_notification_updates",
     "record_business_outcome",
     "record_user_feedback",
     "release_ai_credit_reservation",
@@ -94,6 +96,7 @@
     "review_signal_mapping",
     "revoke_ai_system_unit_access",
     "revoke_notification_destination",
+    "revoke_signal_mapping",
     "save_compound_task_plan",
     "serve_behavior_projection",
     "set_organization_billing_admin",
@@ -105,5 +108,5 @@
     "transition_pack_revision",
     "write_control_api"
   ],
-  "publicationStatus": "unpublished-source-candidate"
+  "publicationStatus": "registry-unverified-source-candidate"
 }
