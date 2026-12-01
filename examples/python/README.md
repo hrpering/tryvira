@@ -35,7 +35,7 @@ python taskrun_modes.py COMPOUND
 python taskrun_modes.py HYBRID
 ```
 
-Configure `VIRA_API_URL` and `VIRA_API_KEY` for your own authorized tenant. An eligible registered Task and host capability are required; denied or unsupported routes are valid results. Routing requires the actual scoped AI System and explicit billable-routing consent. Starting a real task additionally requires VIRA_CONFIRM_TASKRUN_START=yes and VIRA_CONFIRM_NON_PRODUCTION=yes. This example never claims a fabricated completed run.
+Configure `VIRA_API_URL` and `VIRA_API_KEY` for your own authorized tenant. An eligible registered Task and host capability are required; denied or unsupported routes are valid results. Routing requires the actual scoped AI System and explicit billable-routing consent. Starting a real task additionally requires VIRA_CONFIRM_TASKRUN_START=yes, VIRA_CONFIRM_NON_PRODUCTION=yes and a stable VIRA_TASKRUN_OPERATION_ID (reuse only for the identical logical operation). This example never claims a fabricated completed run.
 
 See [execution modes](../../docs/execution-modes.md) and the [published Python SDK method check](../../scripts/check-published-python-sdk.py).
 
