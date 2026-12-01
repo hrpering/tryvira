@@ -46,6 +46,7 @@ Do not invent a `stateVersion` for continuation. A routed task is not proof of a
 | Run evidence | `get_task_run_evidence(task_run_id)` | Evidence only; no JS-style includeResult option in the inspected Python signature. |
 | TaskRun history | `list_task_runs(limit=50, cursor=None)` | Authorized department history; unlike JS, this signature has no session filter pair. A partial result without a cursor is incomplete. |
 | Compound plan | `save_compound_task_plan(plan, idempotency_key=...)`, `list_compound_task_plans(limit=100, cursor=None)`, `get_compound_task_plan(plan_id)` | Save does not execute. |
+| Queue an approved SINGLE action | `queue_task_run_host_dispatch(task_run_id, child_run_id, ai_system_id, session_id, scope, context, proposal, approval_id)` | Existing exact approval; queue only, no local effect execution. |
 | Strategy usage | `get_ai_usage_reconciliation(execution_id)` | Read-only; not billing settlement. |
 | Inbox | `list_inbox(limit=..., cursor=..., search=...)`, `read_notification_updates(after_id="latest", count=32)`, `mark_inbox_read(notification_id, idempotency_key=...)` | Mark-read is a write. |
 | Conflicts | `inspect_conflicts(proposed=..., active=..., controls=..., inspection_id=..., idempotency_key=...)`, `get_conflict_inspection(inspection_id)`, `resolve_conflict_inspection(inspection_id, status, authority_digest=..., idempotency_key=...)` | Keyword-only inspection arguments; persisted review; no release. |
@@ -55,6 +56,8 @@ Do not invent a `stateVersion` for continuation. A routed task is not proof of a
 The prompt convenience helper forwards conversation/episode/trace/budget, not explicit connectionId, hostCapabilities or requestedMode in the inspected Python source. Use explicit `start_task_run` for those overrides. Do not mechanically translate JS signatures to Python. See [source checkpoint](../source-capability-update.md).
 
 ## Related resources
+
+- [Organization, AI System access and billing](../organization-and-billing.md)
 
 - [Published package versions](../published-packages.md)
 - [JavaScript SDK](javascript-sdk.md)
