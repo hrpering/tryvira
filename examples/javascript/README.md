@@ -8,6 +8,7 @@ own scoped credentials through environment variables and keep payloads synthetic
 | File | Use it when | Expected result |
 | --- | --- | --- |
 | `taskrun-modes.mjs` | route and optionally admit SINGLE/STRATEGY/COMPOUND/HYBRID/AUTO tasks | route proposal or real server rejection by default; never a fabricated COMPLETED result |
+| `taskrun-evidence.mjs` | inspect an existing authorized TaskRun without routing or executing | safe evidence summary, if supported by the installed SDK |
 | `connect-observe.mjs` | adding Vira to an existing agent | connection and one sanitized observation receipt |
 | `canonical-authoring.mjs` | defining a Task and Behavior Point | scoped canonical objects are created or returned |
 | `end-to-end-lifecycle.mjs` | learning the connection → evidence → authoring → runtime path (Pack approval/release are not completed) | each authority boundary is visible; no implicit release |
@@ -39,12 +40,20 @@ Install the published version and provide your **own** authorized Vira API URL a
 
 ```bash
 node taskrun-modes.mjs --help
-VIRA_TASKRUN_INPUT="Summarize this incident" node taskrun-modes.mjs AUTO
+VIRA_AI_SYSTEM_ID="<actual-ai-system-id>" VIRA_CONFIRM_BILLABLE_ROUTING=yes VIRA_TASKRUN_INPUT="Summarize this incident" node taskrun-modes.mjs AUTO
 ```
 
-Use `SINGLE` for one task, `STRATEGY` for a multi-step eligible task, `COMPOUND` for multiple registered tasks, `HYBRID` for a mixed child plan, or `AUTO` to request mode selection. Routing may return clarification, denial or unsupported host. A real task admission requires the actual scoped `VIRA_AI_SYSTEM_ID`, `VIRA_CONFIRM_TASKRUN_START=yes` and `VIRA_CONFIRM_NON_PRODUCTION=yes` after verifying an authorized development scope. For multi-task execution, the account must already have eligible registered tasks and host capabilities; this script does not create them.
+Use `SINGLE` for one task, `STRATEGY` for a multi-step eligible task, `COMPOUND` for multiple registered tasks, `HYBRID` for a mixed child plan, or `AUTO` to request mode selection. Routing may return clarification, denial or unsupported host. Remote routing can consume AI credits. Set `VIRA_CONFIRM_BILLABLE_ROUTING=yes` only after authorizing the scope/budget and use a real AI System. A real task admission additionally requires `VIRA_CONFIRM_TASKRUN_START=yes` and `VIRA_CONFIRM_NON_PRODUCTION=yes` after verifying an authorized development scope. For multi-task execution, the account must already have eligible registered tasks and host capabilities; this script does not create them.
 
 [Full mode guide](../../docs/execution-modes.md) · [Offline published-SDK tests](../frameworks/node-next/test/taskrun-sdk.test.mjs)
+
+## Inspect existing evidence without a new route
+
+~~~bash
+VIRA_TASK_RUN_ID="<actual-task-run-id>" node taskrun-evidence.mjs
+~~~
+
+The reader checks for the installed `getTaskRunEvidence` method. It does not request raw result content, billable routing, new admission or host execution. Missing methods and wrong identity stop explicitly. A COMPLETED status or a verified reconciliation manifest is not a final post-model PASS. The offline tests exercise safe summaries and failure paths, not a live service.
 
 ## Prompt for a coding agent
 
