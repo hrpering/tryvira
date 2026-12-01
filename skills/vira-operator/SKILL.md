@@ -55,7 +55,7 @@ A mutation can be denied by server authority even when CLI flags are present. Do
 
 ## Product boundary and unsupported operations
 
-The CLI covers the allowlisted JavaScript SDK surface only. Some Studio workspace operations, billing, member management, credential profiles, conflict resolution, some optimization/dataset flows and administrative security settings are still **not** documented as customer SDK operations. The [Studio-less capability matrix](https://github.com/hrpering/tryvira/blob/main/docs/agent-skills/studio-less-parity.md) identifies these gaps. They need first-class public API/SDK/MCP implementation and tests before this Skill can execute them without Studio.
+The CLI covers the allowlisted JavaScript SDK surface only. Some Studio workspace operations, billing, member management, credential profiles, advanced dataset flows and administrative security settings lack complete customer SDK parity. Current source exposes SDK Inbox, conflict inspection/resolution, optimization, TaskRun evidence, Compound plan and usage reconciliation operations; use only installed, allowlisted methods. Remote routing may consume credits even when it is proposal-only. Obtain authorization and inspect scope/budget first. Result content is sensitive; request it only for an authorized run owner with a specific need. The [Studio-less capability matrix](https://github.com/hrpering/tryvira/blob/main/docs/agent-skills/studio-less-parity.md) identifies these gaps. They need first-class public API/SDK/MCP implementation and tests before this Skill can execute them without Studio.
 
 ## Deliverable and failure handling
 
