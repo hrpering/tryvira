@@ -6,7 +6,7 @@
 
 This application demonstrates two **different, honest** boundaries. **OFF** runs the configured OpenAI Agent as an ungoverned baseline. **ON** submits the exact user request through the published JavaScript SDK's **AUTO TaskRun** admission. It does **not** directly call `resolveRuntime` or `behavior-projection`, nor does it invoke the provider with a prompt assembled from a projection.
 
-> **Current limitation:** the public TaskRun SDK exposes admission, status, state and events, but not a complete, separately verified final chatbot output handoff. This example displays the actual TaskRun admission/status and does **not** claim an ON chatbot answer until a real provider-output and post-model verification receipt is available. It does not fake completion or quietly fall back to OFF.
+> **Boundary:** ON displays actual admission/status. An optional local-only owner result viewer can read completed COMPOUND/HYBRID outputs from the current published JS SDK. This is not a general independently verified final chatbot answer; the app never synthesizes a missing ON response or falls back to OFF.
 
 ## Run locally
 
@@ -17,21 +17,21 @@ cd examples/frameworks/node-next
 npm ci
 cp .env.example .env.local
 # Configure OPENAI_API_KEY for OFF baseline.
-npm run dev
+npm run dev -- --hostname 127.0.0.1
 ```
 
 Open the local URL printed by Next.js. OFF sends your input to the configured model. The route is meant for local development, is **not authenticated for end users**, and should not be deployed publicly without identity, rate limiting and authorization controls.
 
 ## Test ON with a provisioned Vira tenant
 
-Set `VIRA_API_URL`, `VIRA_API_KEY`, `VIRA_ORGANIZATION_ID`, `VIRA_PROJECT_ID`, `VIRA_ENVIRONMENT_ID` and the real `VIRA_CONNECTION_ID` on the **server only**. The account must have an eligible released Task/Behavior and the server-attested host capabilities for any Strategy or Compound execution.
+Set `VIRA_API_URL`, `VIRA_API_KEY`, `VIRA_ORGANIZATION_ID`, `VIRA_PROJECT_ID`, `VIRA_ENVIRONMENT_ID` the real `VIRA_AI_SYSTEM_ID` and `VIRA_CONNECTION_ID` on the **server only**. The account must have an eligible released Task/Behavior and the server-attested host capabilities for any Strategy or Compound execution.
 
 Use the same prompt in ON:
 
 1. The chat route submits `startTaskRun` with `requestedMode: "AUTO"`, bounded budget, unique idempotency identity, required real AI System ID (`VIRA_AI_SYSTEM_ID`) and the real connection ID when configured.
 2. The server performs semantic routing, selects the eligible execution mode and admits/persists a TaskRun. It may reject or abstain, which is a valid outcome.
 3. The route reads the persisted TaskRun state and returns HTTP 202 **pending verified chatbot response**. It does not create a provider answer or post-model receipt.
-4. The UI displays the server-selected mode and persisted TaskRun status. A verified ON model response is not available in this public example yet.
+4. The UI displays the server-selected mode and persisted TaskRun status. If the local readback viewer is explicitly enabled, use **Read existing TaskRun** to check the same run without submitting a new request.
 
 A released Pack is not sufficient by itself to guarantee a live chat response: the provider and post-model verifier must be integrated into the same canonical boundary.
 
@@ -49,9 +49,13 @@ These inputs are illustrative. The relevant task needs to be actually registered
 
 When authorized for a non-production environment, set `VIRA_TUTORIAL_NON_PRODUCTION=true`, `VIRA_ALLOW_CONNECT=true` and a unique `VIRA_CONNECT_IDEMPOTENCY_KEY`, then run `npm run vira:connect`. Use the actual returned connection ID. These environment flags are assertions by the operator, not security controls that verify the remote deployment.
 
-## Current source evidence boundary
+## Optional managed result viewer (local only)
 
-Newer maintained SDK source supports a separate TaskRun evidence read. See [source capability notes](../../../docs/source-capability-update.md). This locked demo still deliberately returns pending status; do not render a customer answer unless the actual output is bound to the released artifact and post-model PASS. Managed model completion is not a shortcut for this check.
+Use a provisioned non-production owner credential, real `VIRA_ORGANIZATION_UNIT_ID`, and set `VIRA_DEMO_MANAGED_RESULT_READBACK=true`. Bind Next.js to 127.0.0.1 and do not expose this unauthenticated sample through a tunnel, reverse proxy or public host. The server matches the configured credential scope before issuing a process-local expiring readback ticket. The browser retains the ticket only in memory; it is not a substitute for end-user authentication. Restarting the server invalidates it.
+
+The explicit readback uses `getTaskRun` and, only for COMPLETED COMPOUND/HYBRID, `getTaskRunEvidence(taskRunId, {includeResult:true})`. It checks scope, run/request/conversation identity, checkpoint/state, child receipts and output/result digests before rendering the returned output in a separate result panel. It reads state again to reject a concurrent retry or transition. It never admits another run, invokes a model, runs a tool, or inserts the result into the assistant message history. Pending, failed, SINGLE and STRATEGY runs do not expose raw result content through this viewer. Unavailable or invalid evidence fails closed. The server's owner authorization remains authoritative.
+
+This is an output-bound **managed execution result**, not a general post-model PASS or a verified chatbot response. See [source capability notes](../../../docs/source-capability-update.md) and [answer handoff](../../../docs/verified-answer-handoff.md).
 
 ## Contract and testing
 
@@ -60,7 +64,7 @@ npm test
 npm run build
 ```
 
-The unit tests verify OFF has no Vira dependency, ON submits AUTO TaskRun, no direct projection call occurs, no provider call bypasses verification, and denied/missing configuration fails closed. **Tests use synthetic transport responses** to exercise the application boundary; they are not a live Vira tenant, provider or verifier acceptance.
+The unit tests verify OFF has no Vira dependency, ON submits AUTO TaskRun, no direct projection call occurs, no provider call bypasses verification, and denied/missing configuration fails closed. Additional tests cover both managed modes, tampered output, wrong scope, stale state, expiring tickets and no re-admission. **Tests use synthetic transport responses** to exercise the application boundary; they are not a live Vira tenant, provider or verifier acceptance.
 
 For the complete intended request path and missing last-mile integration, see [canonical AUTO TaskRun](../../../docs/canonical-taskrun.md) and [per-example verification](../../../docs/example-verification.md). For low-level diagnostic APIs, see [Runtime](../../../docs/runtime.md).
 
