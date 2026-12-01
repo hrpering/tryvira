@@ -26,6 +26,10 @@ This page describes public client contracts inspected in the maintained source, 
 
 The historical [published 0.1.90 inventory](reference/mcp-published-tools.json) contains 99 names. The inspected current source allowlist plus its generic API tools yields 102 names, while its catalog-size regression test expects 100. This discrepancy has not been resolved by running the package/server; do not advertise a new exact count or replace the published snapshot on that basis. Only an actual packaged or hosted `tools/list` readback can establish the corresponding catalog.
 
+## Cross-surface differences
+
+The JavaScript evidence signature accepts `getTaskRunEvidence(taskRunId, {includeResult:true})` for an authenticated run owner's completed result. Python and the curated MCP evidence tool do not expose that flag. OpenCode managed COMPOUND/HYBRID delivery validates terminal checkpoint and child evidence; the V1 notice and V2 explicit TUI viewer are not a generic provider post-model verification guarantee. SDKs also expose Inbox, conflict and optimization operations that must not be inferred from MCP name parity. See [method map](reference/sdk-method-inventory.md), [OpenCode](../plugins/opencode/README.md) and [answer handoff](verified-answer-handoff.md).
+
 ## Example acceptance
 
 The [JS](../examples/javascript/taskrun-modes.mjs) and [Python](../examples/python/taskrun_modes.py) runners remain route-only by default; an explicit non-production admission opt-in is required. Optional evidence readback is capability-gated. The [Next.js chatbot](../examples/frameworks/node-next/README.md) remains a pending-admission example until real output-bound verification is integrated and accepted. Never substitute an OFF provider response for missing ON output.
