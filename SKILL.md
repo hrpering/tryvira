@@ -28,6 +28,10 @@ Use `VIRA_API_URL` as a user-provided API deployment root (not a Studio URL and 
 
 Use the installed package and live discovery as the contract. The verified 2 December MCP artifact has 102 tools matching the maintained source declaration; see [the source capability notes](https://github.com/hrpering/tryvira/blob/main/docs/source-capability-update.md). Do not assume name parity, publication, schema, deployment or authorization parity. Dedicated optimization tools are not in the current curated source catalog. Registry metadata confirms the current client versions on 2 December; inspect actual installed contracts. For generic Control API tools, discover the registered operation, exact method and schema; never guess paths or use them to bypass denied authority. For organization-unit, AI System and billing access, read the actor's scoped grants first; a unit role does not imply organization-wide privileges.
 
+## Organization and billing operations
+
+For authorized workspace administration, discover MCP organization-unit, member, project-binding, AI System grant, billing-admin and notification-destination tools or the matching installed SDK operations. Inspect the credential's actual scope first (JS `resolveCredentialScope`, Python `resolve_credential_scope`). A department role does not grant organization ownership; granting access, changing roles, registering/revoking a notification destination and archiving a unit need separate explicit decisions. Preview archive impact before a write. Keep notification endpoints secret. See the [customer administration guide](https://github.com/hrpering/tryvira/blob/main/docs/organization-and-billing.md).
+
 ## The complete workflow
 
 | Intent | What to do in order | Evidence to obtain |
