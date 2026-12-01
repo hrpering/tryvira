@@ -10,7 +10,7 @@ Inspect the project language/runtime and the user goal. Compare JS, Python, HTTP
 
 ## Coding-agent default
 
-Start with `vira-operator` for a developer who wants to operate Vira from Codex, Claude Code or another coding agent. Use its SDK catalog and read-only doctor to determine support; do not require Studio where an authorized customer SDK operation exists. Identify missing public API support instead of calling Studio's internal routes.
+Start with the self-contained root `vira` Skill for a developer who wants to operate Vira from Codex, Claude Code or another coding agent. Prefer live MCP discovery, or the optional `vira-operator` SDK catalog and read-only doctor when MCP is absent, to determine support; do not require Studio where an authorized customer SDK operation exists. Identify missing public API support instead of calling Studio's internal routes.
 
 ## Activate this skill when
 A developer is new to Vira or asks which integration surface/package fits an existing project. Do not use it for a narrowly scoped error or a known lifecycle operation; route those to the matching specialist.
