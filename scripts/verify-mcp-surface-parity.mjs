@@ -25,7 +25,7 @@ const parityNarrative=sourceOnly.length||npmOnly.length
   ?'Their tool-name sets differ; source/npm-only names are listed below. This is a catalog difference, not a live hosted or permission result.'
   :sameRelease
     ?'Both snapshots describe the same release version and have matching tool names; this does not establish schema, authority, or live hosted parity.'
-    :'The tool-name sets match, but these are different package revisions: source `'+source.sourceVersion+'` is an unpublished candidate and npm `'+npm.version+'` is the published artifact. Name parity does not establish package, schema, authority, or live hosted parity.';
+    :'The tool-name sets match, but these are different package revisions: source `'+source.sourceVersion+'` is a registry-unverified source candidate and npm `'+npm.version+'` is the published artifact. Name parity does not establish package, schema, authority, or live hosted parity.';
 if(sameRelease&& (sourceOnly.length||npmOnly.length)){
   throw new Error('MCP_MATCHING_RELEASE_CATALOG_DRIFT source='+source.sourceVersion+
     ' sourceOnly='+sourceOnly.join(',')+' npmOnly='+npmOnly.join(','));
@@ -37,7 +37,7 @@ const lines=[
   '',
   'This report is generated from the reviewed maintained **source declaration** and the registry-verified **published npm artifact**. Neither inventory establishes live hosted '+ticks('tools/list')+', tenant permissions, tool schemas or effect/approval parity.',
   '',
-  '| Surface | Version | Advertised tools | Evidence |',
+  '| Surface | Version | Declared tools | Evidence |',
   '| --- | --- | ---: | --- |',
   '| Maintained Vira server/client shared catalog (source) | '+ticks(source.sourceVersion)+' | **'+source.tools.length+'** | Reviewed source declaration on '+source.inspectedAt+'; **not** a live hosted endpoint check |',
   '| Published '+ticks('@tryvira/mcp')+' npm artifact | '+ticks(npm.version)+' | **'+npm.tools.length+'** | [Versioned npm CLI snapshot](reference/mcp-published-tools.json); npm bundle compared in registry CI |',
@@ -61,7 +61,7 @@ const lines=[
   '4. Treat post-model verification, approvals and release authority as separate evidence requirements.',
   '5. Public CI checks the npm tarball and this comparison. It **cannot continuously read private maintained source** or validate a live hosted endpoint; refresh the source declaration when that catalog changes.',
   '',
-  '[Package setup](reference/mcp.md) · [MCP tool reference](reference/mcp-tools.md) · [Agent-first operation flow](agent-first-operation-flow.md) · [Version and acceptance plan](integration-compatibility.md)',
+  '[Current source checkpoint and unresolved regression-test discrepancy](source-capability-update.md) · [Package setup](reference/mcp.md) · [MCP tool reference](reference/mcp-tools.md) · [Agent-first operation flow](agent-first-operation-flow.md) · [Version and acceptance plan](integration-compatibility.md)',
   '',
 ];
 const md=lines.join('\n');
