@@ -25,7 +25,7 @@ MCP, JS and Python each have their own request signature. They do **not** automa
 | Stage | Lead Skill | MCP discovery hint | SDK fallback | Readback required |
 | --- | --- | --- | --- | --- |
 | Connect | `vira-integrate-app` | `connect_ai_system` | JS `connectAiSystem`; Python `connect_ai_system` (check installed names) | System/Connection IDs |
-| Observe | `vira-observe` | `observe` | JS `observe`; Python `observe` | Actual event admission |
+| Observe | `vira-observe` | `create_observation` | JS `observe`; Python `observe` | Actual event admission |
 | Teach | `vira-observe-teach` | `submit_teach_evidence`, `get_teach_behavior_set`, `create_teach_proposal` | JS/Python analysis methods if absent from MCP | Persisted analysis/recommendation |
 | Author | `vira-author-behavior` | `create_semantic_task`, `create_behavior_point`, `import_pack` | Program authoring via installed SDK if not advertised | Exact artifact identity |
 | Evaluate | `vira-evaluate` | `evaluate_pack`, `get_evaluation` | Installed version's documented methods | Server results bound to digest |
