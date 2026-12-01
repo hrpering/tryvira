@@ -1,6 +1,6 @@
 # JavaScript / TypeScript SDK
 
-**Package:** [`@tryvira/sdk`](https://www.npmjs.com/package/@tryvira/sdk). **Inspected source manifest:** `0.1.93` (27 November 2026); check npm before claiming this version is published.
+**Package:** [`@tryvira/sdk`](https://www.npmjs.com/package/@tryvira/sdk). **Inspected source manifest:** `0.1.108` (2 December 2026; source only); check npm before claiming this version is published.
 
 **Runtime:** Node.js 20+
 
@@ -45,11 +45,26 @@ Use [AUTO TaskRun](../canonical-taskrun.md) for user-facing chatbot/agent reques
 
 The published `@tryvira/sdk` line exposes `resolveTaskRun` and `startTaskRun` for task routing/admission. The requested mode can be `SINGLE`, `STRATEGY`, `COMPOUND`, `HYBRID` or `AUTO`; AUTO asks for a mode recommendation instead of being an execution mode.
 
-Admission requires a real scoped `aiSystemId` in both `startTaskRun` and `startTaskRunFromPrompt`. The client also exposes `getTaskRun`, `listTaskRunEvents`, `continueTaskRun`, `retryTaskRun` and `cancelTaskRun`. For explicit mode selection use `startTaskRun` rather than assuming `startTaskRunFromPrompt` forwards a `requestedMode` option.
+Use a real scoped `aiSystemId` for routing as well as admission; remote routing may consume AI credits. Admission requires a real scoped `aiSystemId` in both `startTaskRun` and `startTaskRunFromPrompt`. The client also exposes `getTaskRun`, `listTaskRunEvents`, `continueTaskRun`, `retryTaskRun` and `cancelTaskRun`. For explicit mode selection use `startTaskRun` rather than assuming `startTaskRunFromPrompt` forwards a `requestedMode` option.
 
 Run the [route-only by default example](../../examples/javascript/taskrun-modes.mjs) after installing the pinned SDK and configuring a provisioned customer endpoint. The [Next.js test suite](../../examples/frameworks/node-next/test/taskrun-sdk.test.mjs) asserts exact method availability and request serialization against its pinned published npm dependency with an offline transport.
 
 **No test here claims live service execution.** Admission needs a real eligible released task, scope, policy and host support; persisted state is required for continuations. [Execution modes](../execution-modes.md) · [Developer checklist](../developer-checklist.md)
+
+## Inspected newer source methods (not a registry claim)
+
+| Operation | JavaScript source signature | Boundary |
+| --- | --- | --- |
+| Inspect run evidence | `getTaskRunEvidence(taskRunId, {includeResult?: boolean})` | Default is evidence-only. Request result explicitly only as the authenticated run owner; result is not universal post-model verification. |
+| Persist Compound plan | `saveCompoundTaskPlan(plan, {idempotencyKey})` | Immutable scoped plan; no execution. |
+| Read Compound plan | `listCompoundTaskPlans({limit, cursor})`, `getCompoundTaskPlan(planId)` | Read-only. |
+| Strategy usage | `getAIUsageReconciliation(executionId)` | Read-only provider/credit evidence. |
+| Inbox | `listInbox({limit, cursor, search})`, `readNotificationUpdates({afterId, count})`, `markInboxRead(notificationId, {idempotencyKey})` | Mark-read changes state. |
+| Conflicts | `inspectConflicts({proposed, active, controls, id}, {idempotencyKey})`, `getConflictInspection(id)`, `resolveConflictInspection(id, status, {authorityDigest, idempotencyKey})` | Inspection persists; resolution is APPROVED or REJECTED, not release. |
+| Optimization | `startOptimization(input, options)`, `getOptimizationRun(runId)`, `cancelOptimizationRun(runId, options)` | Provider-backed; approved dataset/holdout, separate evaluation/release. |
+| Signals | `bindPackSignalMappings(packId, {aiSystemId, connectionId, approve})`, `revokeSignalMapping(mappingId, expectedMappingDigest)` | Explicit authorization, exact mapping digest. |
+
+Use only the matching installed package contract. For credential rotation, source accepts `apiCredentialProvider` returning a Vira customer API key; the deprecated `accessTokenProvider` alias does not accept identity-provider JWTs. See [source checkpoint](../source-capability-update.md).
 
 ## Related resources
 
