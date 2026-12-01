@@ -17,6 +17,10 @@
 
 See also the [Observe → Signal → Teach → runtime verification walkthrough](observe-signal-verify/README.md). This walkthrough describes the supported lifecycle; no live service run is included.
 
+## Newer source capability checkpoints
+
+See [source capability notes](../docs/source-capability-update.md) for TaskRun evidence, approved SINGLE host dispatch, Compound plan persistence and managed usage. The JS/Python mode runners can optionally read TaskRun evidence when the installed client exposes the method; this is not a verified final chatbot response. Existing locked package pins are intentionally retained until registry artifact and consumer validation. Remote routing may consume AI credits; use a real authorized AI System.
+
 ## Evidence-first integration sequence
 
 Start with local Pack validation or the read-only MCP example. With a provisioned development scope, inspect capabilities and AI Systems; use the canonical AUTO TaskRun example for routing and optional admission. If available, inspect the actual TaskRun evidence alongside status and events. Do not report verified ON output until the provider response and output-bound post-model receipt match. See the [last recorded registry/source version comparison](../docs/published-packages.md) before changing any example pins.
