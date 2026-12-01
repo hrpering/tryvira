@@ -38,9 +38,10 @@ export function buildInspectionInput(tool, raw, env) {
     if (!value && (input[field] !== undefined || tool.inputSchema.required?.includes(field))) throw new Error(`${key} is required`);
     if (value) input[field] = value;
   }
-  if (tool.inputSchema.additionalProperties === false) {
-    for (const field of Object.keys(input)) if (!Object.hasOwn(tool.inputSchema.properties, field)) throw new Error(`Unknown argument: ${field}`);
-  }
+  // This constrained reader never forwards undeclared arguments, even when
+  // the server's general object schema permits additional properties.
+  for (const field of Object.keys(input)) if (!Object.hasOwn(tool.inputSchema.properties, field)) throw new Error(`Unknown argument: ${field}`);
+  if (tool.name === "get_task_run_evidence" && Object.hasOwn(input,"includeResult")) throw new Error("Raw result retrieval is outside the read-only inspection example");
   for (const field of tool.inputSchema.required ?? []) {
     if (input[field] === undefined || input[field] === null) throw new Error(`Missing required argument: ${field}`);
   }
