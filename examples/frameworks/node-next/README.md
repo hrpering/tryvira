@@ -49,6 +49,10 @@ These inputs are illustrative. The relevant task needs to be actually registered
 
 When authorized for a non-production environment, set `VIRA_TUTORIAL_NON_PRODUCTION=true`, `VIRA_ALLOW_CONNECT=true` and a unique `VIRA_CONNECT_IDEMPOTENCY_KEY`, then run `npm run vira:connect`. Use the actual returned connection ID. These environment flags are assertions by the operator, not security controls that verify the remote deployment.
 
+## Current source evidence boundary
+
+Newer maintained SDK source supports a separate TaskRun evidence read. See [source capability notes](../../../docs/source-capability-update.md). This locked demo still deliberately returns pending status; do not render a customer answer unless the actual output is bound to the released artifact and post-model PASS. Managed model completion is not a shortcut for this check.
+
 ## Contract and testing
 
 ```bash
