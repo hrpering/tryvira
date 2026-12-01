@@ -13,12 +13,12 @@ Use only the roles and operations granted to your account. A Department Admin is
 | Goal | MCP discovery | JavaScript SDK | Python SDK |
 | --- | --- | --- | --- |
 | Inspect unit hierarchy | `list_organization_units` | `listOrganizationUnits()` | `list_organization_units()` |
-| Inspect members/project bindings | `list_organization_unit_members`, `list_project_organization_units` | `listOrganizationUnitMembers(unitId)`, `listProjectOrganizationUnits(projectId)` | Inspect installed corresponding methods |
+| Inspect members/project bindings | `list_organization_unit_members`, `list_project_organization_units` | `listOrganizationUnitMembers(unitId)`, `listProjectOrganizationUnits(projectId)` | `list_organization_unit_members(unit_id)`, `list_project_organization_units(project_id)` |
 | Create a unit | `create_organization_unit` | `createOrganizationUnit(input, options)` | `create_organization_unit(name, kind, ...)` |
 | Preview and archive a unit | `preview_organization_unit_archive`, `archive_organization_unit` | `previewOrganizationUnitArchive(unitId)`, `archiveOrganizationUnit(unitId, {confirm:true, idempotencyKey})` | `preview_organization_unit_archive(unit_id)`, `archive_organization_unit(unit_id, confirm=True, ...)` |
 | Manage membership | `set_organization_unit_member` | `setOrganizationUnitMember(unitId, actorId, input, options)` | `set_organization_unit_member(unit_id, actor_id, role, ...)` |
 | Bind project to unit | `bind_project_organization_unit` | `bindProjectOrganizationUnit(projectId, unitId, input, options)` | `bind_project_organization_unit(project_id, unit_id, ...)` |
-| Inspect, grant or revoke AI System access | `list_ai_system_unit_grants`, `grant_ai_system_unit_access`, `revoke_ai_system_unit_access` | `listAISystemUnitGrants`, `grantAISystemUnitAccess`, `revokeAISystemUnitAccess` | `grant_ai_system_unit_access(ai_system_id, unit_id, permissions, ...)`, `revoke_ai_system_unit_access(ai_system_id, unit_id, ...)`; check installed read method |
+| Inspect, grant or revoke AI System access | `list_ai_system_unit_grants`, `grant_ai_system_unit_access`, `revoke_ai_system_unit_access` | `listAISystemUnitGrants`, `grantAISystemUnitAccess`, `revokeAISystemUnitAccess` | `grant_ai_system_unit_access(ai_system_id, unit_id, permissions, ...)`, `revoke_ai_system_unit_access(ai_system_id, unit_id, ...)`; `list_ai_system_unit_grants(ai_system_id)` |
 | Billing administrator membership | `list_organization_billing_admins`, `set_organization_billing_admin` | `listOrganizationBillingAdmins`, `setOrganizationBillingAdmin` | `list_organization_billing_admins`, `set_organization_billing_admin` |
 | Notifications | `list_notification_destinations`, `create_notification_destination`, `revoke_notification_destination` | `listNotificationDestinations`, `createNotificationDestination`, `revokeNotificationDestination` | Corresponding installed snake-case methods |
 
