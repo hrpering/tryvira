@@ -84,7 +84,7 @@ registered task(s) → route proposal → authorization / admission
                    → persisted status, child receipts and events
 ```
 
-The host owns tool execution and its authorization. Child tasks must not inherit stronger permissions from another child. An unresolved child must not be concealed by a “successful” parent. For continuation, retry and cancellation, first read the **persisted stateVersion** and pass it as `expectedVersion`; do not invent it.
+Persist an operation ID before admission, reuse only for the identical request, and read the same run after an uncertain result. A separate route diagnostic can incur AI credits; ordinary applications may directly request AUTO admission. The host owns tool execution and its authorization. Child tasks must not inherit stronger permissions from another child. An unresolved child must not be concealed by a “successful” parent. For continuation, retry and cancellation, first read the **persisted stateVersion** and pass it as `expectedVersion`; do not invent it.
 
 `STRATEGY` is **one task with multiple steps**. `COMPOUND` is **multiple distinct governed tasks**. `HYBRID` combines SINGLE and STRATEGY children. `AUTO` is a selection request. None substitutes for the separate Pack evaluation, approval, release and runtime authority rules.
 
