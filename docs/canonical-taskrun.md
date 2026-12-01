@@ -86,6 +86,10 @@ console.log(state?.body?.taskRun?.status);
 
 For a guarded runnable route tester see [JavaScript](../examples/javascript/taskrun-modes.mjs) and [Python](../examples/python/taskrun_modes.py). For the updated **AUTO TaskRun chat-admission** example, see [Next.js](../examples/frameworks/node-next/README.md).
 
+## Inspect current source evidence contracts
+
+When supported by the installed public client, `getTaskRunEvidence(taskRunId)` / `get_task_run_evidence(task_run_id)` / MCP `get_task_run_evidence` returns authorized execution evidence separately from status and events. It can expose child receipts, exact Strategy usage and SINGLE completion evidence. Do not infer output-bound verification from the existence of this envelope. The optional root commercial usage preview is not an invoice or entitlement. An approved SINGLE host action can be queued through `queue_task_run_host_dispatch` only if advertised and bound to an existing exact human approval; queue admission is not action execution. See [source capability notes](source-capability-update.md).
+
 ## What the application should do with statuses
 
 - `ROUTED` from route-only discovery: proposal, not action.
