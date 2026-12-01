@@ -1,6 +1,6 @@
 // Public-docs contract checks only; never claims a live Vira tenant, provider or release.
 import assert from "node:assert/strict";
-import { buildInspectionInput } from "../examples/frameworks/mcp-client/inspection-input.mjs";
+import { buildInspectionInput, discoverTools } from "../examples/frameworks/mcp-client/inspection-input.mjs";
 import { readFile } from "node:fs/promises";
 
 const read = p => readFile(new URL("../" + p, import.meta.url), "utf8");
@@ -53,6 +53,16 @@ assert.throws(()=>buildInspectionInput(evidenceTool,'{"taskRunId":"run-a","inclu
 assert.throws(()=>buildInspectionInput(evidenceTool,'{"taskRunId":" "}',fixtureEnv),/Invalid identifier/);
 assert.throws(()=>buildInspectionInput({...evidenceTool,name:"queue_task_run_host_dispatch"},'{"taskRunId":"run-a"}',fixtureEnv),/read-only/);
 assert.throws(()=>buildInspectionInput({...evidenceTool,name:"execute_managed_chat"},'{}',fixtureEnv),/read-only/);
+const paginationCalls=[];
+const paginated=await discoverTools({listTools:async args=>{
+  paginationCalls.push(args);
+  return args.cursor ? {tools:[{name:"get_task_run_evidence"}]} : {tools:[{name:"get_scope"}],nextCursor:"page-2"};
+}});
+assert.deepEqual(paginationCalls,[{},{cursor:"page-2"}]);
+assert.deepEqual(paginated.map(t=>t.name),["get_scope","get_task_run_evidence"]);
+await assert.rejects(()=>discoverTools({listTools:async()=>({tools:[],nextCursor:"same"})}),/CURSOR_INVALID/);
+await assert.rejects(()=>discoverTools({listTools:async()=>({tools:[{name:"get_scope"},{name:"get_scope"}]})}),/DUPLICATE_OR_INVALID/);
+await assert.rejects(()=>discoverTools({listTools:async()=>({tools:[],nextCursor:"more"})},1),/PAGE_LIMIT/);
 assert.match(mcpExample, /MCP.*JavaScript.*Python/s);
 assert.match(operator, /do not retry a denial/);
 assert.match(skill, /never.*retry.*denial|never.*authorization denial/i);
