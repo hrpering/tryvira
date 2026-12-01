@@ -9,12 +9,16 @@ async function walk(dir) {
     if ([".git", "node_modules", ".venv", "dist"].includes(entry.name)) continue;
     const path = join(dir, entry.name);
     if (entry.isDirectory()) await walk(path);
-    else if ([".md", ".json", ".yml", ".yaml", ".mjs", ".ts", ".tsx", ".py"].includes(extname(entry.name))) files.push(path);
+    else if (entry.name.endsWith(".env.example") || entry.name === ".env.example" || [".md", ".json", ".jsonc", ".yml", ".yaml", ".mjs", ".ts", ".tsx", ".py", ".txt"].includes(extname(entry.name))) files.push(path);
   }
 }
 await walk(root);
 
 const versions = JSON.parse(await readFile(join(root, "package-versions.json"), "utf8"));
+const sourceCatalog = JSON.parse(await readFile(join(root, "docs/reference/mcp-maintained-source-tools.json"), "utf8"));
+for (const key of ["sourceRevision","sourceCommit","sourceRepository","privateRepository","privatePath"]) {
+  if (Object.hasOwn(sourceCatalog,key)) failures.push("Public catalog contains a private source locator field");
+}
 const publicText = await readFile(join(root, "README.md"), "utf8");
 for (const name of ["@tryvira/sdk", "@tryvira/mcp", "tryvira-sdk"]) {
   if (!publicText.includes(name)) failures.push("README is missing a public package link");
@@ -27,6 +31,8 @@ const credentialPatterns = [
   /\b(?:sk|pk|api|secret)[-_](?:live|prod)[-_][A-Za-z0-9_-]{16,}\b/i,
   /\b(?:ghp|github_pat|npm|pypi)-[A-Za-z0-9_-]{20,}\b/i,
   /\bAKIA[0-9A-Z]{16}\b/,
+  /\b(?:ghp_|github_pat_|vira_live_)[A-Za-z0-9_-]{24,}\b/,
+  /\bsk-(?:proj-)?[A-Za-z0-9_-]{36,}\b/,
   /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,
 ];
 for (const path of files) {
