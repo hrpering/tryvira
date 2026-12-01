@@ -20,7 +20,7 @@ export function summarizeEvidence(body, taskRunId) {
     taskRunId,
     mode: evidence.mode,
     status: evidence.status,
-    stateVersion: Number.isSafeInteger(evidence.stateVersion) ? evidence.stateVersion : null,
+    stateVersion: Number.isSafeInteger(evidence.stateVersion) && evidence.stateVersion >= 0 ? evidence.stateVersion : null,
     childCount: evidence.children.length,
     commercialUsagePreview: ["SHADOW_NOT_BILLABLE","SHADOW_UNAVAILABLE"].includes(preview?.status) ? preview.status : null,
     compoundTerminalLedger: ["RECONCILIATION_REQUIRED","COMMITTED","TERMINAL_RECONCILED"].includes(ledger?.status) ? ledger.status : null,
