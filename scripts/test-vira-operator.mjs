@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { GROUPS, OPERATIONS, operation, requireExecutionAuthority, validateUrl, parseArguments, invokeClient, safeSummary, supportedOperations } from "../skills/vira-operator/scripts/operate.mjs";
+import { GROUPS, OPERATIONS, operation, requireExecutionAuthority, validateUrl, parseArguments, invokeClient, safeSummary, supportedOperations, verifyCredentialScope } from "../skills/vira-operator/scripts/operate.mjs";
 
 test("allowlist is unique and has diverse SDK coverage", () => {
   const all = Object.values(GROUPS).flat();
@@ -88,4 +88,24 @@ test("owner result retrieval requires explicit content opt-in; missing methods s
   await invokeClient(client,"getTaskRunEvidence",["run"],{env:{}});
   assert.equal(calls,1);
   await assert.rejects(()=>invokeClient({},"getTaskRunEvidence",["run"],{env:{}}),/METHOD_UNAVAILABLE/);
+});
+
+test("customer organization operations use explicit conservative classifications",()=>{
+  for (const method of ["listOrganizationUnits","listOrganizationUnitMembers","listProjectOrganizationUnits","listAISystemUnitGrants","listOrganizationBillingAdmins","listNotificationDestinations","previewOrganizationUnitArchive","getPackSignalReadiness","getJob","listEvaluations","listStrategyExecutions"]) assert.equal(operation(method)?.level,"read",method);
+  for (const method of ["createOrganizationUnit","archiveOrganizationUnit","setOrganizationUnitMember","bindProjectOrganizationUnit","grantAISystemUnitAccess","revokeAISystemUnitAccess","setOrganizationBillingAdmin","createNotificationDestination","revokeNotificationDestination","queueTaskRunHostDispatch"]) assert.equal(operation(method)?.level,"high-impact",method);
+});
+test("credential scope preflight stops a wrong or unselected department before a requested operation",async()=>{
+  const env={VIRA_ORGANIZATION_ID:"o",VIRA_PROJECT_ID:"p",VIRA_ENVIRONMENT_ID:"e"};
+  const base={organizationId:"o",projectId:"p",environmentId:"e"};
+  let calls=0;
+  const client={resolveCredentialScope:async()=>({...base,organizationUnitId:"dept"}),listPacks:async()=>{calls++;return {status:200};}};
+  await assert.rejects(()=>invokeClient(client,"listPacks",[],{env,verifyScope:true}),/DEPARTMENT_MUST_BE_EXPLICIT/);
+  await assert.rejects(()=>invokeClient(client,"listPacks",[],{env:{...env,VIRA_ORGANIZATION_UNIT_ID:"other"},verifyScope:true}),/SCOPE_MISMATCH/);
+  assert.equal(calls,0);
+  await invokeClient(client,"listPacks",[],{env:{...env,VIRA_ORGANIZATION_UNIT_ID:"dept"},verifyScope:true});
+  assert.equal(calls,1);
+  await assert.rejects(()=>verifyCredentialScope({},env),/CHECK_UNAVAILABLE/);
+});
+test("notification endpoint secrets remain redacted even with content opt-in",()=>{
+  assert.equal(safeSummary({endpoint:"synthetic-secret"},0,true).endpoint,"[REDACTED]");
 });
