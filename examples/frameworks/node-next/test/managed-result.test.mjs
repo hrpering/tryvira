@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { confirmedManagedOutput, createReadbackTickets, readExistingTaskRun, localReadbackRequest } from "../src/managed-result.mjs";
+import { confirmedManagedOutput, createReadbackTickets, readExistingTaskRun, localReadbackRequest, bindAdmission } from "../src/managed-result.mjs";
 import {createSupportHandler} from "../src/support-handler.mjs";
 
 const scope={organizationId:"org-example",projectId:"project-example",environmentId:"env-example",organizationUnitId:"unit-example"};
@@ -59,7 +59,7 @@ test("viewer is limited to local same-origin requests",()=>{
 test("route issues a local readback ticket, reads the same run, and never calls a model or re-admits",async()=>{
   let starts=0, reads=0, evidenceReads=0, f;
   const config={baseUrl:"https://api.example.invalid",apiKey:"test-only",scope,aiSystemId:identity.aiSystemId,managedReadback:true};
-  const client={resolveCredentialScope:async()=>scope,startTaskRun:async input=>{starts++;f=fixture({...scope,...input,mode:"HYBRID"});return {status:201,body:{proposalOnly:false,taskRun:{...f.state,status:"ADMITTED",stateVersion:1}}}},getTaskRun:async()=>{reads++;return {status:200,body:{taskRun:f.state}}},getTaskRunEvidence:async()=>{evidenceReads++;return f.envelope}};
+  const client={resolveCredentialScope:async()=>scope,startTaskRun:async input=>{starts++;f=fixture({...scope,...input,mode:"HYBRID"});return {status:201,body:{proposalOnly:false,taskRun:{...f.state,status:"ADMITTED",stateVersion:1,checkpoint:undefined}}}},getTaskRun:async()=>{reads++;return {status:200,body:{taskRun:f.state}}},getTaskRunEvidence:async()=>{evidenceReads++;return f.envelope}};
   const handle=createSupportHandler({getViraConfig:()=>config,createVira:()=>client,runAgent:async()=>{throw Error("no model")}});
   const req=body=>new Request("http://localhost:3000/api/support",{method:"POST",headers:{"content-type":"application/json","idempotency-key":"synthetic-operation"},body:JSON.stringify(body)});
   const response=await handle(req({viraMode:"on",observe:false,showRuntimeCheck:true,messages:[{role:"user",content:"Synthetic request"}]}));
@@ -75,4 +75,14 @@ test("disabled or mismatched credential scope cannot retrieve output",async()=>{
   assert.equal((await handle(req)).status,403);
   const f=fixture();
   await assert.rejects(()=>readExistingTaskRun({getTaskRun:async()=>({status:200,body:{taskRun:{...f.state,organizationUnitId:"other"}}})},identity),/NOT_CONFIRMED/);
+});
+
+test("managed readback remains bound to the admission plan and authority",async()=>{
+  const f=fixture();
+  const admitted={status:201,body:{proposalOnly:false,taskRun:{...f.state,status:"ADMITTED",stateVersion:1,checkpoint:undefined}}};
+  const binding=bindAdmission(admitted,identity);
+  assert.equal(binding.planDigest,f.state.planDigest);
+  for (const state of [{...f.state,planDigest:"d".repeat(64)},{...f.state,authorityDigest:"e".repeat(64)},{...f.state,stateVersion:0},{...f.state,selectedTaskKeys:["other","support.next_steps"]}]) {
+    await assert.rejects(()=>readExistingTaskRun({getTaskRun:async()=>({status:200,body:{taskRun:state}})},binding),/NOT_CONFIRMED/);
+  }
 });
