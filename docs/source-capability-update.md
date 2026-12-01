@@ -24,7 +24,7 @@ This page describes public client contracts inspected in the maintained source, 
 
 ## Catalog verification caveat
 
-The historical [published 0.1.90 inventory](reference/mcp-published-tools.json) contains 99 names. The inspected current source allowlist plus its generic API tools yields 102 names, while its catalog-size regression test expects 100. This discrepancy has not been resolved by running the package/server; do not advertise a new exact count or replace the published snapshot on that basis. Only an actual packaged or hosted `tools/list` readback can establish the corresponding catalog.
+The historical [published 0.1.90 inventory](reference/mcp-published-tools.json) contains 99 names. The reviewed current source declaration contains 102 names. These are separate snapshots, not a guarantee of an installed or hosted catalog. Discover the actual package with `tools/list`; the published artifact inventory remains versioned.
 
 ## Cross-surface differences
 
