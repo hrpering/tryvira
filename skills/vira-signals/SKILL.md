@@ -33,6 +33,10 @@ The SDK reference lists `createSignalDiscoveryProposal`, `reviewSignalDiscoveryP
 5. Negative: `signal:attribution_mismatch == true` supplied by an untrusted client cannot authorize budget changes.
 [Signals](https://github.com/hrpering/tryvira/blob/main/docs/signals.md) · [Observe](https://github.com/hrpering/tryvira/blob/main/docs/observe.md).
 
+## Current source mapping controls
+
+When installed, JS `bindPackSignalMappings(packId, {aiSystemId, connectionId, approve})` and `revokeSignalMapping(mappingId, expectedMappingDigest)` or discovered MCP `bind_pack_signal_mappings` / `revoke_signal_mapping` handle explicit Pack binding and revocation. Both change governed state. Inspect exact scope, proposal, mapping digest and human authorization; read back state and verify missing/revoked values fail closed. Do not assume Python equivalents without checking the installed methods.
+
 ## Deliverable and failure handling
 Return the proposal/review/materialization/mapping IDs, evidence references, source event/value mapping, verification results, and remaining gaps. Stop on missing consent, unresolved review, unknown payload shape, failed materialization, inactive mapping, or an unsupported surface. Do not turn semantic matches into Signal values or approval.
 
