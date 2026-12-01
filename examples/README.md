@@ -4,6 +4,7 @@
 | --- | --- |
 | [TaskRun modes: JS](javascript/taskrun-modes.mjs) | route-only by default for SINGLE, STRATEGY, COMPOUND, HYBRID and AUTO; optional live admission with server-returned state |
 | [TaskRun modes: Python](python/taskrun_modes.py) | same five choices with Python's published client; route-only by default |
+| [TaskRun evidence: JS](javascript/taskrun-evidence.mjs) · [Python](python/taskrun_evidence.py) | read existing scoped evidence, safe status and reconciliation summary; no new routing or admission |
 | [Structured dual-prompt scenario fixtures](scenarios/README.md) | 12 synthetic tasks, 24 copyable prompts, behavior checks and negative cases; schema tested offline |
 | [Use-case prompts by complexity](../docs/use-cases.md) | 12 beginner-to-advanced scenarios and negative cases; these are not runnable integrations |
 | [JavaScript lifecycle walkthrough](javascript/end-to-end-lifecycle.mjs) | connect, capability discovery, evidence, Task/Point authoring, and semantic/runtime separation; the optional Pack section is a partial lifecycle skeleton |
@@ -19,7 +20,7 @@ See also the [Observe → Signal → Teach → runtime verification walkthrough]
 
 ## Newer source capability checkpoints
 
-See [source capability notes](../docs/source-capability-update.md) for TaskRun evidence, approved SINGLE host dispatch, Compound plan persistence and managed usage. The JS/Python mode runners can optionally read TaskRun evidence when the installed client exposes the method; this is not a verified final chatbot response. Existing locked package pins are intentionally retained until registry artifact and consumer validation. Remote routing may consume AI credits; use a real authorized AI System.
+See [source capability notes](../docs/source-capability-update.md) for TaskRun evidence, approved SINGLE host dispatch, Compound plan persistence and managed usage. The JS/Python mode runners can optionally read TaskRun evidence when the installed client exposes the method; this is not a verified final chatbot response. Existing locked package pins are intentionally retained until registry artifact and consumer validation. Remote routing may consume AI credits; use a real authorized AI System and VIRA_CONFIRM_BILLABLE_ROUTING=yes only after scope/budget authorization.
 
 ## Evidence-first integration sequence
 
