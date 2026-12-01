@@ -59,3 +59,7 @@ The **backend** must persist and bind provider and verification evidence; the **
 Only after the real interface exists and has been tested against a provisioned eligible tenant should the sample's `TASKRUN_ACCEPTED_PENDING_VERIFIED_CHAT_RESPONSE` become a verified ON answer.
 
 [Canonical AUTO TaskRun](canonical-taskrun.md) · [Runtime](runtime.md) · [Verification matrix](example-verification.md)
+
+## Local Next.js managed execution result viewer
+
+The [Next.js sample](../examples/frameworks/node-next/README.md) has an explicitly enabled, loopback-only owner readback flow for completed COMPOUND/HYBRID runs. It uses the published JS SDK's evidence result, matches current run and child evidence, and displays returned outputs separately. It does not execute locally, add a synthetic assistant message or claim a universal post-model PASS. SINGLE/STRATEGY and missing or inconsistent evidence remain status-only. End-user authentication and a general verified chatbot response contract remain separate requirements.
