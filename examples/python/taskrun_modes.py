@@ -11,7 +11,8 @@ Usage from examples/python after installing tryvira-sdk==0.1.75:
     python taskrun_modes.py COMPOUND
     python taskrun_modes.py HYBRID
 
-Required environment: VIRA_API_URL, VIRA_API_KEY and VIRA_AI_SYSTEM_ID.
+Required environment: VIRA_API_URL, VIRA_API_KEY, VIRA_AI_SYSTEM_ID and
+VIRA_CONFIRM_BILLABLE_ROUTING=yes (authorized scope/budget).
 Optional evidence readback: VIRA_READ_TASKRUN_EVIDENCE=yes.
 Optional: VIRA_TASKRUN_INPUT, VIRA_TASKRUN_HOST_CAPABILITIES,
           VIRA_TASKRUN_HYBRID_PLAN_JSON, VIRA_CONNECTION_ID.
@@ -66,6 +67,8 @@ def main() -> None:
             raise RuntimeError("Hybrid plan must contain registered task keys with SINGLE/STRATEGY child modes")
         request["hybridPlan"] = plan
 
+    if os.environ.get("VIRA_CONFIRM_BILLABLE_ROUTING") != "yes":
+        raise RuntimeError("Routing may consume AI credits; set VIRA_CONFIRM_BILLABLE_ROUTING=yes after authorizing scope and budget")
     with ViraClient(api_url, api_key=api_key) as client:
         response = client.resolve_task_run(request)
         raw = body_mapping(response)
