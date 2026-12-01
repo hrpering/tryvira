@@ -1,0 +1,46 @@
+name: Refresh verified public client fixtures
+on:
+  push:
+    branches:
+      - docs/prod-public-sync-20261202
+    paths:
+      - .github/workflows/refresh-public-client-fixtures.yml
+permissions:
+  contents: write
+jobs:
+  refresh:
+    if: github.repository == 'hrpering/tryvira' && github.ref == 'refs/heads/docs/prod-public-sync-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: docs/prod-public-sync-20261202
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v10.3.2
+      - name: Read public registries and regenerate fixtures
+        run: |
+          npm run sync:registry
+          node scripts/verify-mcp-surface-parity.mjs --write
+          node scripts/sync-example-manifests.mjs
+          node scripts/sync-public-client-copy.mjs
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --prefix examples/frameworks/node-next
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --prefix tutorials/marketing-agent
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --prefix examples/frameworks/mcp-client
+          uv pip compile --python-version 3.12 --generate-hashes examples/frameworks/python_fastapi/requirements.txt -o examples/frameworks/python_fastapi/requirements.lock
+          uv pip compile --python-version 3.12 --generate-hashes examples/frameworks/langgraph/requirements.txt -o examples/frameworks/langgraph/requirements.lock
+          npm run verify:registry
+          npm run verify:mcp-registry-catalog
+      - name: Commit verified public artifacts to review branch only
+        run: |
+          git add package-versions.json server.json README.md README.tr.md docs examples tutorials skills
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "build: refresh verified public package fixtures and locks"
+          git push origin HEAD:refs/heads/docs/prod-public-sync-20261202
