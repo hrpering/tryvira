@@ -52,3 +52,5 @@ Give the user the local URL, the modes actually tried, and the observed response
 - [Server-side route](https://github.com/hrpering/tryvira/blob/main/examples/frameworks/node-next/app/api/support/route.ts)
 - [Runtime integration Skill](https://github.com/hrpering/tryvira/blob/main/skills/vira-runtime/SKILL.md)
 - [Framework integration Skill](https://github.com/hrpering/tryvira/blob/main/skills/vira-framework-integration/SKILL.md)
+
+The current [Next.js example](https://github.com/hrpering/tryvira/blob/main/examples/frameworks/node-next/README.md) includes an opt-in local-only managed result viewer for completed COMPOUND/HYBRID via the JS evidence API. Use the actual owner scope, current state and result evidence. Never treat this as a general post-model PASS or insert a synthetic assistant answer. The demo has no end-user authentication; do not expose it publicly.
