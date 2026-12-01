@@ -1,6 +1,6 @@
 # JavaScript / TypeScript SDK
 
-**Package:** [`@tryvira/sdk`](https://www.npmjs.com/package/@tryvira/sdk). **Inspected source manifest:** `0.1.108` (2 December 2026; source only); check npm before claiming this version is published.
+**Package:** [`@tryvira/sdk`](https://www.npmjs.com/package/@tryvira/sdk). **Inspected source manifest:** `0.1.108` (2 December 2026; also confirmed in registry metadata); recheck npm before pinning.
 
 **Runtime:** Node.js 20+
 
