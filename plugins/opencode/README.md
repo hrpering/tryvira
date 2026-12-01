@@ -87,3 +87,5 @@ Use the [root Vira Skill](../../SKILL.md) for lifecycle decisions. The plugin is
 - **Response still shown:** output interception is not offered by the verified host boundary. Tool pre-execution authorization is a different guarantee.
 
 This repository cannot run a live OpenCode/Vira customer-scope test without an authorized host and environment; a source inspection or npm listing is not that test.
+
+Public CI checks the matching npm tarball and the existence and JavaScript syntax of the root, `./server`, and `./tui` entrypoints. This is package artifact validation, not a live OpenCode host or tenant acceptance test.
