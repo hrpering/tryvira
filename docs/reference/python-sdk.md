@@ -1,6 +1,6 @@
 # Python SDK
 
-**Package:** [`tryvira-sdk`](https://pypi.org/project/tryvira-sdk/). **Inspected source manifest:** `0.1.75` (27 November 2026); verify the PyPI release independently.
+**Package:** [`tryvira-sdk`](https://pypi.org/project/tryvira-sdk/). **Inspected source manifest:** `0.1.88` (2 December 2026; source only); verify the PyPI release independently.
 
 **Runtime:** Python 3.10+
 
@@ -33,11 +33,25 @@ Use [AUTO TaskRun](../canonical-taskrun.md) for the normal application path. `se
 
 ## TaskRun in the published Python client
 
-The published Python client has `resolve_task_run`, `start_task_run`, `get_task_run`, `list_task_run_events`, `continue_task_run`, `retry_task_run` and `cancel_task_run`. Request mappings can select `SINGLE`, `STRATEGY`, `COMPOUND`, `HYBRID` or ask for `AUTO` routing. Pass the real scoped `aiSystemId` when admitting a TaskRun. The prompt-only convenience helper `start_task_run_from_prompt` does not forward all mode-selection options on this client line; use `start_task_run` when requesting an explicit mode.
+The published Python client has `resolve_task_run`, `start_task_run`, `get_task_run`, `list_task_run_events`, `continue_task_run`, `retry_task_run` and `cancel_task_run`. Request mappings can select `SINGLE`, `STRATEGY`, `COMPOUND`, `HYBRID` or ask for `AUTO` routing. Pass the real scoped `aiSystemId` for routing and admission. Remote routing may consume AI credits. The prompt-only convenience helper `start_task_run_from_prompt` does not forward all mode-selection options on this client line; use `start_task_run` when requesting an explicit mode.
 
 For a real but route-only-by-default script, see [Python TaskRun modes](../../examples/python/taskrun_modes.py). The repository's [offline method-surface check](../../scripts/check-published-python-sdk.py) verifies the installed published Python package, not tenant eligibility or live runtime success.
 
 Do not invent a `stateVersion` for continuation. A routed task is not proof of an authorized or completed run. [Execution modes](../execution-modes.md) · [Developer checklist](../developer-checklist.md)
+
+## Inspected newer source methods (not a registry claim)
+
+| Operation | Python source signature | Boundary |
+| --- | --- | --- |
+| Run evidence | `get_task_run_evidence(task_run_id)` | Evidence only; no JS-style includeResult option in the inspected Python signature. |
+| Compound plan | `save_compound_task_plan(plan, idempotency_key=...)`, `list_compound_task_plans(limit=100, cursor=None)`, `get_compound_task_plan(plan_id)` | Save does not execute. |
+| Strategy usage | `get_ai_usage_reconciliation(execution_id)` | Read-only; not billing settlement. |
+| Inbox | `list_inbox(limit=..., cursor=..., search=...)`, `read_notification_updates(after_id="latest", count=32)`, `mark_inbox_read(notification_id, idempotency_key=...)` | Mark-read is a write. |
+| Conflicts | `inspect_conflicts(proposed=..., active=..., controls=..., inspection_id=..., idempotency_key=...)`, `get_conflict_inspection(inspection_id)`, `resolve_conflict_inspection(inspection_id, status, authority_digest=..., idempotency_key=...)` | Keyword-only inspection arguments; persisted review; no release. |
+| Optimization | `start_optimization(request, idempotency_key=...)`, `get_optimization_run(run_id)`, `cancel_optimization_run(run_id, idempotency_key=...)` | Request must carry its own idempotencyKey and required canonical/policy identity. |
+| Managed chat | `execute_managed_chat(request)` | Separate authorized billable completion. |
+
+The prompt convenience helper forwards conversation/episode/trace/budget, not explicit connectionId, hostCapabilities or requestedMode in the inspected Python source. Use explicit `start_task_run` for those overrides. Do not mechanically translate JS signatures to Python. See [source checkpoint](../source-capability-update.md).
 
 ## Related resources
 
