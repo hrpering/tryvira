@@ -32,3 +32,13 @@ A tool failure, wrong scope, missing approval, or policy denial is a terminal de
 The last verified published package has a [registry-generated versioned-tool inventory](../../../docs/reference/mcp-published-tools.json), including Inbox and Conflict Inspector tools and registered Control API access. Dedicated optimization tools are not first-class entries in that snapshot. Discover with `tools/list`; use only a documented registered operation and server-side authorization for writes. This example deliberately does not perform them.
 
 The [current source capability checkpoint](../../../docs/source-capability-update.md) describes newer evidence and host-dispatch contracts. This sample remains read-only and does not issue approvals, dispatch host actions or invoke billable managed chat. A new source declaration is not evidence that the locked package exposes that tool.
+
+### Scoped TaskRun evidence inspection
+
+If the installed server advertises the read-only tool, set a real TaskRun ID returned by the service:
+
+~~~bash
+VIRA_MCP_TOOL=get_task_run_evidence VIRA_MCP_ARGUMENTS='{"taskRunId":"<actual-task-run-id>"}' npm start
+~~~
+
+The example also permits selected Compound plan, Strategy usage, Inbox and connection reads when present in live discovery. It rejects undeclared scope fields, unknown properties when the schema forbids them, and invalid identifier values. It does not expose an includeResult flag for MCP, invoke billable routing, queue a host action, or execute a mutation. Do not use a read tool as an authorization bypass.
