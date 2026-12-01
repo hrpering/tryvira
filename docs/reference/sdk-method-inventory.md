@@ -28,3 +28,5 @@ Inbox and Conflict tools appear in the verified 0.1.105 catalog; dedicated Optim
 A route decision is not runtime admission. Pack installation is not release. A queued evaluation is not a PASS. A completed TaskRun is not a post-model verified answer. Each must be read back independently. The four child execution modes are SINGLE, STRATEGY, COMPOUND and HYBRID; AUTO selects a mode according to server eligibility.
 
 [JavaScript runner](../../examples/javascript/taskrun-modes.mjs) · [Python runner](../../examples/python/taskrun_modes.py) · [MCP client](../../examples/frameworks/mcp-client/README.md) · [Studio-less limits](../agent-skills/studio-less-parity.md).
+
+For customer-facing organization-unit, project binding, membership, AI System grants, billing admin and notification operations, see [organization and billing](../organization-and-billing.md). These operations have separate authority from ordinary TaskRun and Pack execution.
