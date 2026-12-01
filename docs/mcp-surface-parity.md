@@ -28,4 +28,4 @@ None.
 4. Treat post-model verification, approvals and release authority as separate evidence requirements.
 5. Public CI checks the npm tarball and this comparison. It **cannot continuously read private maintained source** or validate a live hosted endpoint; refresh the source declaration when that catalog changes.
 
-[Current source checkpoint and unresolved regression-test discrepancy](source-capability-update.md) · [Package setup](reference/mcp.md) · [MCP tool reference](reference/mcp-tools.md) · [Agent-first operation flow](agent-first-operation-flow.md) · [Version and acceptance plan](integration-compatibility.md)
+[Current source capability checkpoint](source-capability-update.md) · [Package setup](reference/mcp.md) · [MCP tool reference](reference/mcp-tools.md) · [Agent-first operation flow](agent-first-operation-flow.md) · [Version and acceptance plan](integration-compatibility.md)
