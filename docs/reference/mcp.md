@@ -18,9 +18,11 @@ VIRA_API_KEY=<server-held-customer-key>
 VIRA_ORGANIZATION_ID=<organization>
 VIRA_PROJECT_ID=<project>
 VIRA_ENVIRONMENT_ID=<environment>
+# Set when the linked project requires an active department:
+VIRA_ORGANIZATION_UNIT_ID=<organization-unit>
 ```
 
-Use the root API URL, not the Studio URL and not a `/v1`-suffixed path. The optional `VIRA_MCP_AUTHORITY_URL` defaults to `<VIRA_API_URL>/v1/mcp/authorize`. Effectful calls require an allow decision at this authority boundary. The scope bound to the key must match the requested scope.
+Use the root API URL, not the Studio URL and not a `/v1`-suffixed path. The optional `VIRA_MCP_AUTHORITY_URL` defaults to `<VIRA_API_URL>/v1/mcp/authorize`. Effectful calls require an allow decision at this authority boundary. The scope bound to the key must match the requested scope. Select an active organization unit when the account requires department selection. The inspected MCP package accepts `VIRA_MCP_API_TIMEOUT_MS` (1000–120000 milliseconds; default 30000) for bounded API requests. Keep the default authority endpoint unless the account operator explicitly supplies a supported alternative.
 
 ## Discover and operate
 
@@ -30,11 +32,11 @@ The supported discovery flow is:
 server/discover → initialize → tools/list → tools/call
 ```
 
-Find the exact tool and its schema in **your installed server's** `tools/list`. The 0.1.90 public catalog promotes scoped connections, semantic resolution, TaskRun lifecycle, Pack evaluation/approval/release, Teach proposals, review/conflict actions, and a pair of generic registered Control API tools. **Not every internal SDK/API operation is a separately advertised MCP tool.** Availability can be further constrained by role, scope, release eligibility or policy.
+Find the exact tool and its schema in **your installed server's** `tools/list`. The historical 0.1.90 public catalog promotes scoped connections, semantic resolution, TaskRun lifecycle, Pack evaluation/approval/release, Teach proposals, review/conflict actions, and a pair of generic registered Control API tools. **Not every internal SDK/API operation is a separately advertised MCP tool.** Availability can be further constrained by role, scope, release eligibility or policy.
 
 Prefer current canonical tool names such as `connect_ai_system`, `record_user_feedback` and `record_business_outcome` when they appear in live discovery; older compatibility aliases such as `connect_once`, `feedback` and `outcome` need not be advertised in `tools/list`. The installed catalog and schema win.
 
-A useful read-only first call is `list_capabilities`; inspect the installed catalog for follow-up system/Pack listing tools or a documented registered Control API read. In the verified `0.1.90` catalog, `list_ai_systems` and `list_packs` are promoted. Other versions can differ. A real application run normally uses AUTO TaskRun. `resolve_task_run` provides a proposal; `start_task_run` requests admission, then `get_task_run` and `list_task_run_events` read persisted state. Do not treat ROUTED, 202 or COMPLETED as a verified end-user answer.
+A useful read-only first call is `list_capabilities`; inspect the installed catalog for follow-up system/Pack listing tools or a documented registered Control API read. In the verified `0.1.90` catalog, `list_ai_systems` and `list_packs` are promoted. Other versions can differ. A real application run normally uses AUTO TaskRun. `resolve_task_run` provides a proposal with an authorized `aiSystemId`; provider-backed routing can consume credits even though it does not admit a run; `start_task_run` requests admission, then `get_task_run` and `list_task_run_events` read persisted state. Do not treat ROUTED, 202 or COMPLETED as a verified end-user answer.
 
 For writes, obtain explicit user/operator authorization; then obey Vira's role, scope, policy, evaluation and release checks. The MCP client cannot grant itself a role. Do not retry a denial through a different surface. The host must retain callback ownership for external tool execution. If an installed release exposes an `authorize_host_tool` operation, it authorizes a proposal rather than executing the tool itself; do not invent it when absent.
 
