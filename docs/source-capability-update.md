@@ -1,13 +1,13 @@
 # Current source capability checkpoint — 2 December 2026
 
-This page describes public client contracts inspected in the maintained source, not a registry release, hosted deployment, or completed acceptance test. Discover the actual installed SDK methods and MCP schemas before use.
+This page describes public client contracts inspected in the maintained source, also confirmed as registry release versions by the 2 December public metadata check; not a hosted deployment or completed acceptance test. Discover the actual installed SDK methods and MCP schemas before use.
 
-| Client | Current source version | Last recorded registry artifact (27 November) |
+| Client | Current source version | Registry latest (2 December) |
 | --- | --- | --- |
-| JavaScript SDK | 0.1.108 | 0.1.93 |
-| MCP | 0.1.105 | 0.1.90 |
-| OpenCode | 0.1.91 | 0.1.76 |
-| Python SDK | 0.1.88 | 0.1.75 |
+| JavaScript SDK | 0.1.108 | 0.1.108 |
+| MCP | 0.1.105 | 0.1.105 |
+| OpenCode | 0.1.91 | 0.1.91 |
+| Python SDK | 0.1.88 | 0.1.88 |
 
 ## Integration changes to check
 
@@ -24,7 +24,7 @@ This page describes public client contracts inspected in the maintained source, 
 
 ## Catalog verification caveat
 
-The historical [published 0.1.90 inventory](reference/mcp-published-tools.json) contains 99 names. The reviewed current source declaration contains 102 names. These are separate snapshots, not a guarantee of an installed or hosted catalog. Discover the actual package with `tools/list`; the published artifact inventory remains versioned.
+The [published inventory](reference/mcp-published-tools.json) is versioned separately from the source declaration. The historical 0.1.90 artifact contained 99 names. The reviewed current source declaration contains 102 names. These are separate snapshots, not a guarantee of an installed or hosted catalog. Discover the actual package with `tools/list`; the published artifact inventory remains versioned.
 
 ## Cross-surface differences
 
@@ -34,6 +34,6 @@ The JavaScript evidence signature accepts `getTaskRunEvidence(taskRunId, {includ
 
 The [JS](../examples/javascript/taskrun-modes.mjs) and [Python](../examples/python/taskrun_modes.py) runners remain route-only by default; an explicit non-production admission opt-in is required. Optional evidence readback is capability-gated. The [Next.js chatbot](../examples/frameworks/node-next/README.md) remains a pending-admission example until real output-bound verification is integrated and accepted. Never substitute an OFF provider response for missing ON output.
 
-Keep existing tested package lockfiles and historical inventory unchanged until registry metadata, artifacts, and clean-consumer tests verify new versions. Do not expose private source code, credentials, or customer evidence.
+Regenerate package lockfiles and the versioned inventory from actual registry artifacts; verify clean consumer tests. Do not expose private source code, credentials, or customer evidence.
 
 [Package status](published-packages.md) · [MCP guide](reference/mcp.md) · [TaskRun guide](canonical-taskrun.md)
