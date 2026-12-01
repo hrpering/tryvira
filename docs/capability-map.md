@@ -22,7 +22,7 @@ The compact interface table above is **not** the full product inventory. [Full p
 
 ## MCP source vs published package
 
-The maintained shared MCP source catalog and the registry-verified npm `0.1.90` package each advertise **99 matching tool names**. This establishes published name parity, not a live hosted `tools/list` or tenant authorization.  The [generated compatibility report](mcp-surface-parity.md) lists their exact differences and updates when the published snapshot is synchronized.
+The historical registry-verified npm `0.1.90` package advertised **99 tools**. The maintained source has since changed. See [current source capability checkpoint](source-capability-update.md); historical parity does not establish live hosted `tools/list` or tenant authorization.  The [generated compatibility report](mcp-surface-parity.md) lists their exact differences and updates when the published snapshot is synchronized.
 
 ## Published 0.1.90 MCP capabilities
 
