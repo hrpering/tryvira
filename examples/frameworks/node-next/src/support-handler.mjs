@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { Agent, run } from "@openai/agents";
-import { localReadbackRequest, createReadbackTickets, confirmReadbackScope, confirmedState, readExistingTaskRun } from "./managed-result.mjs";
+import { localReadbackRequest, createReadbackTickets, confirmReadbackScope, bindAdmission, readExistingTaskRun } from "./managed-result.mjs";
 
 const BASE_INSTRUCTIONS =
   "You are a customer support assistant. Give concise, accurate advice and do not claim you performed an external action.";
@@ -111,11 +111,11 @@ export function createSupportHandler({
 
         // TaskRun is asynchronous. The explicit local viewer reads existing
         // managed COMPOUND/HYBRID results only; no general final-answer handoff.
-        let readbackToken;
+        let readbackToken, readbackUnavailable=false;
         if (wantsReadback) {
           const expected = {...config.scope,taskRunId,requestId,conversationId,aiSystemId:config.aiSystemId,mode:serverRun.mode};
-          confirmedState(admitted,expected,201);
-          readbackToken = tickets.issue(expected);
+          try { readbackToken = tickets.issue(bindAdmission(admitted,expected)); }
+          catch { readbackUnavailable=true; }
         }
         let persistedRun = serverRun;
         try {
@@ -138,6 +138,7 @@ export function createSupportHandler({
           taskRun: { id: taskRunId, status, selectedMode: persistedRun.mode },
           runtimeCheck,
           ...(readbackToken ? {readbackToken} : {}),
+          ...(readbackUnavailable ? {readbackUnavailable:true} : {}),
           observation: { state: "server_owned_taskrun" },
           note: "General verified chatbot output is not established. An enabled local viewer can separately read a completed managed result.",
         }, { status: 202, headers: {"Cache-Control":"no-store"} });
