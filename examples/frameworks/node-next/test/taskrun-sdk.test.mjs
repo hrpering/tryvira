@@ -49,6 +49,7 @@ test("published SDK serializes all four modes and AUTO into the route request", 
   for (const requestedMode of ["SINGLE", "STRATEGY", "COMPOUND", "HYBRID", "AUTO"]) {
     const reply = await client.resolveTaskRun({
       input: "Test registered tasks with synthetic data",
+      aiSystemId: "synthetic-system",
       requestedMode,
     });
     assert.equal(reply.requestId, "offline-test-request");
@@ -56,6 +57,7 @@ test("published SDK serializes all four modes and AUTO into the route request", 
     assert.equal(last.url.pathname, "/v1/task-runs/resolve");
     assert.equal(last.method, "POST");
     assert.equal(last.body.requestedMode, requestedMode);
+    assert.equal(last.body.aiSystemId, "synthetic-system");
     assert.ok(last.headers["idempotency-key"]);
   }
 });
@@ -158,4 +160,16 @@ test("admission without AI System fails before network transport", () => {
   assert.throws(()=>client.startTaskRun({taskRunId:"missing-system",requestId:"missing-system-request",input:"Test"}), /SDK_TASKRUN_AI_SYSTEM_REQUIRED/);
   assert.throws(()=>client.startTaskRunFromPrompt({input:"Test"}), /SDK_TASKRUN_AI_SYSTEM_REQUIRED/);
   assert.equal(calls.length,0);
+});
+
+test("current published SDK serializes scoped evidence reads and explicit owner result requests", async () => {
+  const {client,calls}=fixture();
+  assert.equal(typeof client.getTaskRunEvidence,"function");
+  await client.getTaskRunEvidence("synthetic-run");
+  assert.equal(calls.at(-1).method,"GET");
+  assert.equal(calls.at(-1).url.pathname,"/v1/task-runs/synthetic-run/evidence");
+  assert.equal(calls.at(-1).url.searchParams.has("includeResult"),false);
+  await client.getTaskRunEvidence("synthetic-run",{includeResult:true});
+  assert.equal(calls.at(-1).url.searchParams.get("includeResult"),"true");
+  // Offline transport checks only request serialization, not result access or verification.
 });
