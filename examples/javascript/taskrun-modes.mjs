@@ -1,7 +1,7 @@
 /**
  * Public SDK TaskRun mode tester.
  *
- * Route-only by default. Live Vira access is required, and routing does not
+ * Route-only by default. Remote routing may consume AI credits. Live Vira access is required, and routing does not
  * prove authorization, release eligibility, execution or model correctness.
  * The script sends no synthetic "successful" receipts.
  *
@@ -20,10 +20,10 @@ const supported = new Set(["AUTO", "SINGLE", "STRATEGY", "COMPOUND", "HYBRID"]);
 if (process.argv.includes("--help")) {
   console.log([
     "Usage: node taskrun-modes.mjs [AUTO|SINGLE|STRATEGY|COMPOUND|HYBRID]",
-    "Required: VIRA_API_URL, VIRA_API_KEY",
+    "Required: VIRA_API_URL, VIRA_API_KEY, VIRA_AI_SYSTEM_ID (authorized real AI System)",
     "Optional: VIRA_TASKRUN_INPUT, VIRA_CONNECTION_ID,",
     "  VIRA_TASKRUN_HOST_CAPABILITIES, VIRA_TASKRUN_HYBRID_PLAN_JSON,",
-    "  VIRA_TASKRUN_COMPOUND_PLAN_ID",
+    "  VIRA_TASKRUN_COMPOUND_PLAN_ID, VIRA_READ_TASKRUN_EVIDENCE=yes",
     "Default: routing proposal only; NO task execution requested.",
     "To request admission: VIRA_CONFIRM_TASKRUN_START=yes, VIRA_AI_SYSTEM_ID (real scoped AI System; authorized test scope only).",
   ].join("\n"));
@@ -57,7 +57,10 @@ const hostCapabilities = (process.env.VIRA_TASKRUN_HOST_CAPABILITIES || "")
   .split(",").map((value) => value.trim()).filter(Boolean);
 
 const connectionId = process.env.VIRA_CONNECTION_ID;
+const aiSystemId = process.env.VIRA_AI_SYSTEM_ID?.trim();
+if (!aiSystemId) throw new Error("VIRA_AI_SYSTEM_ID is required for scoped routing");
 const routeRequest = {
+  aiSystemId,
   input,
   requestedMode,
   ...(connectionId ? { connectionId } : {}),
@@ -94,8 +97,6 @@ if (!process.env.VIRA_CONFIRM_NON_PRODUCTION || process.env.VIRA_CONFIRM_NON_PRO
   throw new Error("Set VIRA_CONFIRM_NON_PRODUCTION=yes after verifying an authorized non-production scope");
 }
 
-const aiSystemId = process.env.VIRA_AI_SYSTEM_ID?.trim();
-if (!aiSystemId) throw new Error("VIRA_AI_SYSTEM_ID is required for admission");
 const suffix = randomUUID();
 const taskRunId = "task-run-" + suffix;
 const requestId = "request-" + suffix;
@@ -123,6 +124,23 @@ console.log(JSON.stringify({
   persistedMode: state?.mode ?? null,
   stateVersion: state?.stateVersion ?? null,
 }, null, 2));
+
+// Optional newer SDK readback. Never fall back after a denial.
+if (process.env.VIRA_READ_TASKRUN_EVIDENCE === "yes") {
+  if (typeof vira.getTaskRunEvidence !== "function") {
+    console.log("TaskRun evidence unavailable in installed SDK");
+  } else {
+    const evidence = await vira.getTaskRunEvidence(taskRunId);
+    // Do not print customer payloads or infer final output verification.
+    console.log(JSON.stringify({
+      stage: "evidence_readback",
+      taskRunId,
+      evidenceReturned: evidence?.body != null,
+      requestId: evidence?.requestId ?? null,
+      verifiedFinalAnswer: "not established",
+    }, null, 2));
+  }
+}
 
 // The API may legitimately return WAITING_USER / BLOCKED / FAILED / PARTIAL.
 // Never fabricate success or continue a run with an invented stateVersion.
