@@ -2,7 +2,7 @@
 
 This is a **public integration guide** for the separately published `@tryvira/opencode` package. It does not contain the plugin implementation or private Vira server.
 
-**Version check:** the maintained plugin source and the last recorded registry readback report **`@tryvira/opencode@0.1.76`** on 27 November 2026. The earlier public guide referenced `0.1.61`. Start in `observe`, confirm actual host lifecycle hooks and connection evidence, then consider `enforce` only after a supported interception path and server-owned approval checks are demonstrated. Recheck `npm view @tryvira/opencode version` and the installed package when upgrading; this does not prove a live OpenCode/Vira host integration. See [integration compatibility](../../docs/integration-compatibility.md).
+**Version check:** maintained source declares **`0.1.91`** on 2 December 2026; last recorded registry readback was **`0.1.76`** on 27 November. Do not install 0.1.91 until registry availability is verified. The earlier public guide referenced `0.1.61`. Start in `observe`, confirm actual host lifecycle hooks and connection evidence, then consider `enforce` only after a supported interception path and server-owned approval checks are demonstrated. Recheck `npm view @tryvira/opencode version` and the installed package when upgrading; this does not prove a live OpenCode/Vira host integration. See [integration compatibility](../../docs/integration-compatibility.md).
 
 ## What the plugin does
 
@@ -41,6 +41,7 @@ The plugin accepts its supported options or these **host-managed server environm
 | `VIRA_CONTROL_URL` | Customer Vira API deployment root, not the Studio UI |
 | `VIRA_API_KEY` | Server-held credential; never put a live key in a checked-in JSON file |
 | `VIRA_ORGANIZATION_ID`, `VIRA_PROJECT_ID`, `VIRA_ENVIRONMENT_ID` | Exact tenant/project/environment scope bound to the credential |
+| `VIRA_ORGANIZATION_UNIT_ID` | Actual department/unit scope when required by the operation |
 | `VIRA_AI_SYSTEM_ID`, `VIRA_CONNECTION_ID` | Actual Vira system/connection identity |
 | `VIRA_HOST_MODE` | `off`, `observe`, or `enforce` |
 | `VIRA_HOST_TIMEOUT_MS` | Bounded host request timeout, default 30 seconds and capped at 120 seconds in inspected source |
@@ -57,6 +58,15 @@ For local loopback-only development, `VIRA_ALLOW_INSECURE_LOCALHOST=true` may be
 | `enforce` | Strict pre-tool authorization where the host advertises interception and prevention capability and exact Vira authority can be resolved | A blanket permission grant; a verified post-model/pre-display output hook |
 
 In `enforce` mode on a capable OpenCode V2 host, the plugin can use native `permission.evaluate`: the host asks the customer for permission for the **exact** proposed effect, then creates a **server-owned, single-use** approval bound to the action. `permissionMode: "deny"` disables this bridge, leaving approval-required actions blocked. Do not put a `confirmed: true` value or a callback into JSON options and call it consent. A host without native approval or pre-tool interception **must not** claim equivalent enforcement.
+
+## Newer OpenCode source: native approval and managed results
+
+- On compatible OpenCode 2.3 hosts, the dedicated `@tryvira/opencode/server` export uses the V2 object loader. Native `permission.assert` for `vira.confirm.<tool>` requires the exact proposal, ephemeral nonce, matching one-time event and resolved native assertion. Never override a native denial or use saved/always approval as one-shot consent.
+- Managed COMPOUND/HYBRID execution is fenced from ordinary native model/tool continuation. The run owner may retrieve results with JS `getTaskRunEvidence(taskRunId, {includeResult:true})`; the adapter checks terminal checkpoint and child evidence. The legacy V1 transport may display a noReply notice, not an assistant-role message. No durable exactly-once claim.
+- For compatible V2 hosts, the source `@tryvira/opencode/tui` export provides `/vira-result <host-task-run-host-turn:…>` in the original session and verifies scope, session and result before a local dialog. It is read-only, not automatic transcript insertion or a new model invocation. Configure it only after verifying that the installed package exports it; do not invent host config syntax.
+- Programmatic embedding may use `apiCredentialProvider` for a rotating Vira API key. Identity-provider JWTs are not Vira API credentials; JSON configuration cannot hold a callback.
+
+These newer source contracts have not been independently tested here against the published package or a live host.
 
 ## Verification workflow
 
