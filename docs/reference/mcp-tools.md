@@ -4,7 +4,7 @@
 
 The MCP package is a separate customer-facing client with narrower coverage than the full product. The published MCP tool catalog is separate from JavaScript, Python and HTTP capabilities.
 
-**Compatibility note:** The verified published npm package `0.1.90` advertises **99 tools**; the maintained source candidate `0.1.91` has the same tool names but is not published yet. This establishes the published package's discovery inventory and name-only source parity, not a verified live hosted `tools/list` or identical schema/authority behavior. See the [source/npm comparison](../mcp-surface-parity.md). The snapshot does not prove a deployed hosted endpoint.
+**Compatibility note:** The verified published npm package `0.1.90` advertises **99 tools**; the historical source candidate `0.1.91` had matching names. Current maintained source declares `0.1.105`; see [source capability notes](../source-capability-update.md). Historical parity does not establish the current installed catalog or live hosted schema/authority. See the [source/npm comparison](../mcp-surface-parity.md). The snapshot does not prove a deployed hosted endpoint.
 
 ## Discover what the installed server supports
 
@@ -34,6 +34,10 @@ The registry-verified 0.1.90 package offers a deliberately promoted public lifec
 If a requested operation is absent, use another documented customer-facing surface only when that surface's current public contract is available. Use the names, schemas and authorization decisions returned by the configured server.
 
 Canonical MCP names in the inspected source include `connect_ai_system`, `record_user_feedback` and `record_business_outcome`. Older names can remain callable as compatibility aliases without appearing in `tools/list`. Always prefer the installed server's advertised names and schemas.
+
+## Current source additions and evidence
+
+Check live discovery for `get_task_run_evidence` (read-only), `queue_task_run_host_dispatch` (effectful, existing exact human approval required), `get_ai_usage_reconciliation` (read-only), `execute_managed_chat` (billable), and Compound plan save/list/read. The maintained source filters declarations to a curated public allowlist, so a declared implementation is not necessarily advertised. See [source capability notes](../source-capability-update.md).
 
 ## Shared operation policy
 
