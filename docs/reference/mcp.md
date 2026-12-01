@@ -1,6 +1,6 @@
 # MCP integration
 
-Client: [`@tryvira/mcp`](https://www.npmjs.com/package/@tryvira/mcp), Node.js 20+. The registry-verified npm **`0.1.90` package advertises 99 tools**, matching the 99 names in the maintained **`0.1.91` source candidate**. Candidate `0.1.91` is not yet published; the [versioned tool snapshot](mcp-published-tools.json) describes published `0.1.90`. Name parity does not prove live hosted deployment, identical runtime schemas or permission parity. See the [source-versus-npm comparison](../mcp-surface-parity.md). Check installed version and `tools/list` before use.
+Client: [`@tryvira/mcp`](https://www.npmjs.com/package/@tryvira/mcp), Node.js 20+. The last registry-verified npm **`0.1.90` package advertises 99 tools**. The maintained source now declares `0.1.105`; publication and live deployment of that version have not been independently verified. The [versioned tool snapshot](mcp-published-tools.json) describes historical published `0.1.90`, not current source. See the [source-versus-npm comparison](../mcp-surface-parity.md). Check installed version and `tools/list` before use.
 
 ```bash
 npx -y @tryvira/mcp
@@ -43,6 +43,10 @@ For writes, obtain explicit user/operator authorization; then obey Vira's role, 
 The canonical sequence is **discover → connect → observe → Teach/author → materialize → evaluate → approve/release → AUTO TaskRun → readback → proposed improvement**. Each stage has its own server-returned identity, persisted state and approval requirements. Skills describe this process and call MCP first when available; an installed SDK is a documented fallback for an **absent** operation, not a way around Vira's denial.
 
 See [one operation flow](../agent-first-operation-flow.md), [tool/Skill map](mcp-tools.md), and the [runnable MCP client](../../examples/frameworks/mcp-client/README.md).
+
+## Current source contracts (discover before using)
+
+The current source includes scoped TaskRun evidence, approved SINGLE host dispatch, Compound plan persistence, rated Strategy usage reconciliation and managed chat. Use `get_task_run_evidence`, `queue_task_run_host_dispatch`, `list_compound_task_plans` / `save_compound_task_plan` / `get_compound_task_plan`, `get_ai_usage_reconciliation`, and `execute_managed_chat` only if advertised by your installed server. Host dispatch queues an already approved exact action; it does not execute locally or issue an approval. Managed chat is a separate billable operation. Remote routing may consume AI credits. See [source capability notes](../source-capability-update.md).
 
 ## Problems and boundaries
 
