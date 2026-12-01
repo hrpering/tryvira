@@ -1,4 +1,6 @@
-# MCP catalog comparison: maintained source vs published npm
+# MCP catalog comparison: historical source vs published npm
+
+> **Historical snapshot (27 November 2026).** The maintained source has changed. See the [2 December source checkpoint](source-capability-update.md). The table below intentionally preserves the old comparison rather than rewriting registry evidence.
 
 This report is generated from the reviewed maintained **source declaration** and the registry-verified **published npm artifact**. Neither inventory establishes live hosted `tools/list`, tenant permissions, tool schemas or effect/approval parity.
 
