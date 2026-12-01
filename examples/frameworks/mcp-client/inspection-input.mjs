@@ -50,3 +50,27 @@ export function buildInspectionInput(tool, raw, env) {
   }
   return input;
 }
+
+
+// MCP catalogs can be paginated. Fail closed on malformed or repeated pages.
+export async function discoverTools(client, maxPages = 32) {
+  const names = new Set();
+  const cursors = new Set();
+  const tools = [];
+  let cursor;
+  for (let page = 0; page < maxPages; page++) {
+    const response = await client.listTools(cursor === undefined ? {} : {cursor});
+    if (!Array.isArray(response?.tools)) throw new Error("MCP_TOOL_DISCOVERY_INVALID");
+    for (const tool of response.tools) {
+      if (typeof tool?.name !== "string" || !tool.name.trim() || names.has(tool.name)) throw new Error("MCP_TOOL_DISCOVERY_DUPLICATE_OR_INVALID");
+      names.add(tool.name);
+      tools.push(tool);
+    }
+    const next = response.nextCursor;
+    if (next === undefined) return tools;
+    if (typeof next !== "string" || !next || cursors.has(next)) throw new Error("MCP_TOOL_DISCOVERY_CURSOR_INVALID");
+    cursors.add(next);
+    cursor = next;
+  }
+  throw new Error("MCP_TOOL_DISCOVERY_PAGE_LIMIT");
+}
