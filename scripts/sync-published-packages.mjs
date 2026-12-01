@@ -119,7 +119,7 @@ try {
         name === "@tryvira/mcp" ? ["0.1.44","0.1.55"] : ["0.1.44"];
       const replacements = [...new Set([previous, ...historic].filter(v=>v&&v!==current))];
       updated = updated.split("\n").map(line => {
-        if (!line.includes(name)) return line;
+        if (!line.includes(name) || /historical|source checkpoint|prior release|previously/i.test(line)) return line;
         let next=line;
         for (const prior of replacements) next=next.replaceAll(prior,current);
         return next;
