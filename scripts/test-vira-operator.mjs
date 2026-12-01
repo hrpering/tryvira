@@ -66,3 +66,26 @@ test("status output redacts credentials and customer prompt contents", () => {
   assert.equal(record.body.taskRunId,"id");
   assert.equal(record.body.text,"[CONTENT_HIDDEN]");
 });
+
+test("new SDK operations retain conservative local classification", () => {
+  for (const method of ["getTaskRunEvidence","listTaskRuns","listCompoundTaskPlans","getCompoundTaskPlan","getAIUsageReconciliation","listInbox","readNotificationUpdates","getConflictInspection","getOptimizationRun","getAICreditWallet"]) assert.equal(operation(method)?.level,"read",method);
+  for (const method of ["saveCompoundTaskPlan","markInboxRead","inspectConflicts"]) assert.equal(operation(method)?.level,"mutation",method);
+  for (const method of ["executeManagedChat","bindPackSignalMappings","revokeSignalMapping","resolveConflictInspection","startOptimization","cancelOptimizationRun","reserveAICredits","releaseAICreditReservation"]) assert.equal(operation(method)?.level,"high-impact",method);
+});
+test("billable route proposal requires authorization, scope and actual AI System",async()=>{
+  const env={VIRA_ALLOW_BILLABLE_ROUTING:"true",VIRA_ORGANIZATION_ID:"o",VIRA_PROJECT_ID:"p",VIRA_ENVIRONMENT_ID:"e"};
+  let calls=0; const client={resolveTaskRun:async request=>{calls++;return {body:request};}};
+  await assert.rejects(()=>invokeClient(client,"resolveTaskRun",[{aiSystemId:"ais"}],{env}),/PROPOSAL_REQUIRES_CONFIRM/);
+  await assert.rejects(()=>invokeClient(client,"resolveTaskRun",[{input:"x"}],{confirm:true,env}),/AI_SYSTEM_ID/);
+  assert.equal(calls,0);
+  await invokeClient(client,"resolveTaskRun",[{aiSystemId:"ais",input:"x"}],{confirm:true,env});
+  assert.equal(calls,1);
+});
+test("owner result retrieval requires explicit content opt-in; missing methods stay unavailable",async()=>{
+  let calls=0; const client={getTaskRunEvidence:async()=>{calls++;return {body:{evidence:{}}};}};
+  await assert.rejects(()=>invokeClient(client,"getTaskRunEvidence",["run",{includeResult:true}],{env:{}}),/RESULT_READ_REQUIRES/);
+  assert.equal(calls,0);
+  await invokeClient(client,"getTaskRunEvidence",["run"],{env:{}});
+  assert.equal(calls,1);
+  await assert.rejects(()=>invokeClient({},"getTaskRunEvidence",["run"],{env:{}}),/METHOD_UNAVAILABLE/);
+});
