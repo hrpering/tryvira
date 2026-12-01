@@ -89,7 +89,7 @@ console.log(state.body.taskRun.status);
 
 `aiSystemId` is required for admission and must identify a real authorized AI System, never a placeholder or model-selected identity. `connectionId` must identify a real scoped connection if the host requires one; **caller-declared host capability arrays do not grant authority**. The server must use verified connection/capability attestations.
 
-For a guarded runnable route tester see [JavaScript](../examples/javascript/taskrun-modes.mjs) and [Python](../examples/python/taskrun_modes.py). For the updated **AUTO TaskRun chat-admission** example, see [Next.js](../examples/frameworks/node-next/README.md).
+For a guarded runnable route tester see [JavaScript](../examples/javascript/taskrun-modes.mjs) and [Python](../examples/python/taskrun_modes.py). For the updated **AUTO TaskRun chat-admission and optional local managed result viewer** example, see [Next.js](../examples/frameworks/node-next/README.md).
 
 ## Inspect current source evidence contracts
 
