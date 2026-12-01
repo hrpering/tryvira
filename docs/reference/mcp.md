@@ -1,6 +1,6 @@
 # MCP integration
 
-Client: [`@tryvira/mcp`](https://www.npmjs.com/package/@tryvira/mcp), Node.js 20+. The last registry-verified npm **`0.1.90` package advertises 99 tools**. The maintained source now declares `0.1.105`; publication and live deployment of that version have not been independently verified. The [versioned tool snapshot](mcp-published-tools.json) describes historical published `0.1.90`, not current source. See the [source-versus-npm comparison](../mcp-surface-parity.md). Check installed version and `tools/list` before use.
+Client: [`@tryvira/mcp`](https://www.npmjs.com/package/@tryvira/mcp), Node.js 20+. The maintained source and registry metadata confirm version `0.1.105` (2 December 2026). The historical 0.1.90 artifact advertised 99 tools. Consult the [versioned tool snapshot](mcp-published-tools.json) for the matching registry artifact, not live deployment or tenant permissions. See the [source-versus-npm comparison](../mcp-surface-parity.md). Check installed version and `tools/list` before use.
 
 ```bash
 npx -y @tryvira/mcp
