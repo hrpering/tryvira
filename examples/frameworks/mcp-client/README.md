@@ -27,6 +27,8 @@ A tool failure, wrong scope, missing approval, or policy denial is a terminal de
 
 [Common agent-first workflow](../../../docs/agent-first-operation-flow.md) · [MCP tool/Skill map](../../../docs/reference/mcp-tools.md) · [Python/JS examples](../../agent-first/README.md).
 
-## Published MCP 0.1.90 coverage
+## Current source and historical MCP 0.1.90 coverage
 
-The current published package has a [registry-generated versioned-tool inventory](../../../docs/reference/mcp-published-tools.json), including Inbox and Conflict Inspector tools and registered Control API access. Dedicated optimization tools are not first-class entries in that snapshot. Discover with `tools/list`; use only a documented registered operation and server-side authorization for writes. This example deliberately does not perform them.
+The last verified published package has a [registry-generated versioned-tool inventory](../../../docs/reference/mcp-published-tools.json), including Inbox and Conflict Inspector tools and registered Control API access. Dedicated optimization tools are not first-class entries in that snapshot. Discover with `tools/list`; use only a documented registered operation and server-side authorization for writes. This example deliberately does not perform them.
+
+The [current source capability checkpoint](../../../docs/source-capability-update.md) describes newer evidence and host-dispatch contracts. This sample remains read-only and does not issue approvals, dispatch host actions or invoke billable managed chat. A new source declaration is not evidence that the locked package exposes that tool.
