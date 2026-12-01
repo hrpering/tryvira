@@ -3,6 +3,10 @@ export function buildInspectionInput(tool, raw, env) {
   const inspectedReadOnly = new Set([
     "get_scope", "list_capabilities", "list_ai_systems", "list_semantic_tasks",
     "list_behavior_points", "list_behavior_strategies", "list_packs",
+    "get_task_run", "list_task_run_events", "get_task_run_evidence",
+    "list_compound_task_plans", "get_compound_task_plan", "get_ai_usage_reconciliation",
+    "get_connection_health", "list_connection_inventory", "list_inbox", "read_notification_updates",
+    "get_conflict_inspection",
   ]);
   if (!inspectedReadOnly.has(tool?.name)
     || tool.annotations?.readOnlyHint === false
@@ -22,14 +26,24 @@ export function buildInspectionInput(tool, raw, env) {
     environmentId: "VIRA_ENVIRONMENT_ID", organizationUnitId: "VIRA_ORGANIZATION_UNIT_ID",
   };
   for (const [field, key] of Object.entries(scopeFields)) {
-    if (!Object.hasOwn(tool.inputSchema.properties, field)) continue;
+    if (!Object.hasOwn(tool.inputSchema.properties, field)) {
+      if (Object.hasOwn(input, field)) throw new Error(`Scope field not declared by live schema: ${field}`);
+      continue;
+    }
     const value = env[key];
     if (value && input[field] !== undefined && input[field] !== value) throw new Error(`Scope mismatch: ${field}`);
     if (!value && (input[field] !== undefined || tool.inputSchema.required?.includes(field))) throw new Error(`${key} is required`);
     if (value) input[field] = value;
   }
+  if (tool.inputSchema.additionalProperties === false) {
+    for (const field of Object.keys(input)) if (!Object.hasOwn(tool.inputSchema.properties, field)) throw new Error(`Unknown argument: ${field}`);
+  }
   for (const field of tool.inputSchema.required ?? []) {
     if (input[field] === undefined || input[field] === null) throw new Error(`Missing required argument: ${field}`);
+  }
+  // The server remains the full JSON Schema and authority validator.
+  for (const field of ["taskRunId","planId","executionId","inspectionId","connectionId"]) {
+    if (Object.hasOwn(input,field) && (typeof input[field] !== "string" || !input[field].trim())) throw new Error(`Invalid identifier: ${field}`);
   }
   return input;
 }
