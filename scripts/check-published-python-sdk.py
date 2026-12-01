@@ -21,7 +21,7 @@ actual = version("tryvira-sdk")
 if actual != expected:
     raise RuntimeError(f"Installed Python SDK does not match the tested FastAPI example pin: {actual} vs {expected}")
 
-for name in (
+methods = (
     "connect_once",
     "test_connection",
     "observe",
@@ -46,11 +46,51 @@ for name in (
     "continue_task_run",
     "retry_task_run",
     "cancel_task_run",
-):
+    "list_task_runs",
+    "get_task_run_evidence",
+    "list_compound_task_plans",
+    "save_compound_task_plan",
+    "get_compound_task_plan",
+    "queue_task_run_host_dispatch",
+    "resolve_credential_scope",
+    "list_organization_units",
+    "list_organization_unit_members",
+    "list_project_organization_units",
+    "list_ai_system_unit_grants",
+    "grant_ai_system_unit_access",
+    "revoke_ai_system_unit_access",
+    "list_organization_billing_admins",
+    "set_organization_billing_admin",
+    "list_notification_destinations",
+    "create_notification_destination",
+    "revoke_notification_destination",
+    "create_organization_unit",
+    "preview_organization_unit_archive",
+    "archive_organization_unit",
+    "set_organization_unit_member",
+    "bind_project_organization_unit",
+    "get_ai_credit_wallet",
+    "list_ai_credit_budgets",
+    "list_ai_usage_receipts",
+    "get_ai_usage_summary",
+    "reserve_ai_credits",
+    "release_ai_credit_reservation",
+    "get_ai_usage_reconciliation",
+    "get_job",
+    "get_conflict_inspection",
+    "inspect_conflicts",
+    "resolve_conflict_inspection",
+    "start_optimization",
+    "get_optimization_run",
+    "cancel_optimization_run",
+    "list_evaluations",
+    "read_notification_updates",
+)
+for name in methods:
     if not callable(getattr(ViraClient, name, None)):
         raise RuntimeError(f"Published Python SDK missing method: {name}")
 
-print(f"PUBLISHED_PYTHON_SDK_METHODS_PASS version={actual} methods=24 (offline only)")
+print(f"PUBLISHED_PYTHON_SDK_METHODS_PASS version={actual} methods={len(methods)} (offline only)")
 
 
 # Cross-check the actual published Python SDK with the Skill's emitted
