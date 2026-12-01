@@ -24,6 +24,10 @@ VIRA_ORGANIZATION_UNIT_ID=<organization-unit>
 
 Use the root API URL, not the Studio URL and not a `/v1`-suffixed path. The optional `VIRA_MCP_AUTHORITY_URL` defaults to `<VIRA_API_URL>/v1/mcp/authorize`. Effectful calls require an allow decision at this authority boundary. The scope bound to the key must match the requested scope. Select an active organization unit when the account requires department selection. The inspected MCP package accepts `VIRA_MCP_API_TIMEOUT_MS` (1000–120000 milliseconds; default 30000) for bounded API requests. Keep the default authority endpoint unless the account operator explicitly supplies a supported alternative.
 
+## Hosted MCP or local stdio
+
+The public [MCP registry manifest](../../server.json) also declares the hosted streamable HTTP endpoint `https://api.tryvira.xyz/mcp`. Use it only when your MCP host supports the declared transport and the account's authentication flow. Discover the server's authentication requirements using the supported host configuration; do not reuse Studio cookies or assume local stdio API-key configuration is the hosted authentication contract. The versioned npm catalog verifies the local published package, not a live hosted connection. For a self-managed MCP process, use the stdio configuration above.
+
 ## Discover and operate
 
 The supported discovery flow is:
