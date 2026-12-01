@@ -2,7 +2,7 @@
 
 This is a **public integration guide** for the separately published `@tryvira/opencode` package. It does not contain the plugin implementation or private Vira server.
 
-**Version check:** maintained source declares **`0.1.91`** on 2 December 2026; last recorded registry readback was **`0.1.76`** on 27 November. Do not install 0.1.91 until registry availability is verified. The earlier public guide referenced `0.1.61`. Start in `observe`, confirm actual host lifecycle hooks and connection evidence, then consider `enforce` only after a supported interception path and server-owned approval checks are demonstrated. Recheck `npm view @tryvira/opencode version` and the installed package when upgrading; this does not prove a live OpenCode/Vira host integration. See [integration compatibility](../../docs/integration-compatibility.md).
+**Version check:** maintained source and npm metadata both confirm **`0.1.91`** on 2 December 2026. Recheck the registry and your host's supported exports before pinning. The earlier public guide referenced `0.1.61`. Start in `observe`, confirm actual host lifecycle hooks and connection evidence, then consider `enforce` only after a supported interception path and server-owned approval checks are demonstrated. Recheck `npm view @tryvira/opencode version` and the installed package when upgrading; this does not prove a live OpenCode/Vira host integration. See [integration compatibility](../../docs/integration-compatibility.md).
 
 ## What the plugin does
 
