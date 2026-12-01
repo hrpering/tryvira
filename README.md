@@ -64,7 +64,7 @@ Ask your coding agent: **“Connect my AI application, build a Behavior Pack, ev
 
 ## Package and integration status
 
-The last recorded registry versions and newer maintained source candidates are tracked separately in the [package status](docs/published-packages.md). MCP's 99-name published snapshot is a historical discovery reference, not a hosted authorization or verification claim. See the [2 December source capability update](docs/source-capability-update.md) for current client-source contracts and evidence boundaries. Start with the [read-only MCP client](examples/frameworks/mcp-client/README.md) or the [AUTO TaskRun examples](examples/README.md).
+The [package status](docs/published-packages.md) records current SDK, MCP, Python and OpenCode releases. MCP 0.1.105 has 102 advertised tools in the verified npm artifact; the [catalog](docs/mcp-surface-parity.md) is not a hosted authorization or verification claim. See the [2 December source capability update](docs/source-capability-update.md) for current client-source contracts and evidence boundaries. Start with the [read-only MCP client](examples/frameworks/mcp-client/README.md) or the [AUTO TaskRun examples](examples/README.md).
 
 ## The problem
 
