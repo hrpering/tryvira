@@ -20,7 +20,7 @@ See also the [Observe → Signal → Teach → runtime verification walkthrough]
 
 ## Newer source capability checkpoints
 
-See [source capability notes](../docs/source-capability-update.md) for TaskRun evidence, approved SINGLE host dispatch, Compound plan persistence and managed usage. The JS/Python mode runners can optionally read TaskRun evidence when the installed client exposes the method; this is not a verified final chatbot response. Existing locked package pins are intentionally retained until registry artifact and consumer validation. Remote routing may consume AI credits; use a real authorized AI System and VIRA_CONFIRM_BILLABLE_ROUTING=yes only after scope/budget authorization.
+See [source capability notes](../docs/source-capability-update.md) for TaskRun evidence, approved SINGLE host dispatch, Compound plan persistence and managed usage. The JS/Python mode runners can optionally read TaskRun evidence when the installed client exposes the method; this is not a verified final chatbot response. Example dependency pins and lockfiles are regenerated from the verified public releases; installed capability checks remain necessary. Remote routing may consume AI credits; use a real authorized AI System and VIRA_CONFIRM_BILLABLE_ROUTING=yes only after scope/budget authorization.
 
 ## Evidence-first integration sequence
 
