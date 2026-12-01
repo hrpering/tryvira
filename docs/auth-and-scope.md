@@ -64,3 +64,5 @@ Date.now() used for every retry
 ```
 
 A retry should identify the same logical mutation, not accidentally create a second one.
+
+See [organization and billing operations](organization-and-billing.md) for department access, workspace authority, notification configuration and usage inspection.
