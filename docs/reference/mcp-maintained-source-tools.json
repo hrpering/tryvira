@@ -2,7 +2,6 @@
   "kind": "maintained-source-declaration",
   "sourceVersion": "0.1.105",
   "inspectedAt": "2026-12-02",
-  "sourceRevision": "20918f58549752864f28414ce3e080225449dda9",
   "liveHostedVerified": false,
   "tools": [
     "accept_behavior_revision_candidate",
@@ -108,5 +107,5 @@
     "transition_pack_revision",
     "write_control_api"
   ],
-  "publicationStatus": "registry-unverified-source-candidate"
+  "publicationStatus": "registry-status-not-rechecked"
 }
