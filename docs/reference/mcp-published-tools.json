@@ -1,6 +1,6 @@
 {
   "package": "@tryvira/mcp",
-  "version": "0.1.90",
+  "version": "0.1.107",
   "tools": [
     {
       "name": "accept_behavior_revision_candidate",
@@ -16,6 +16,10 @@
     },
     {
       "name": "archive_organization_unit",
+      "effectful": true
+    },
+    {
+      "name": "bind_pack_signal_mappings",
       "effectful": true
     },
     {
@@ -295,6 +299,10 @@
       "effectful": false
     },
     {
+      "name": "read_notification_updates",
+      "effectful": false
+    },
+    {
       "name": "record_business_outcome",
       "effectful": true
     },
@@ -356,6 +364,10 @@
     },
     {
       "name": "revoke_notification_destination",
+      "effectful": true
+    },
+    {
+      "name": "revoke_signal_mapping",
       "effectful": true
     },
     {

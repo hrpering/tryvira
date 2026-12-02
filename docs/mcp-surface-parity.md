@@ -5,18 +5,20 @@ This report is generated from the reviewed maintained **source declaration** and
 | Surface | Version | Advertised tools | Evidence |
 | --- | --- | ---: | --- |
 | Maintained Vira server/client shared catalog (source) | `0.1.91` | **99** | Reviewed source declaration on 2026-11-27; **not** a live hosted endpoint check |
-| Published `@tryvira/mcp` npm artifact | `0.1.90` | **99** | [Versioned npm CLI snapshot](reference/mcp-published-tools.json); npm bundle compared in registry CI |
+| Published `@tryvira/mcp` npm artifact | `0.1.107` | **102** | [Versioned npm CLI snapshot](reference/mcp-published-tools.json); npm bundle compared in registry CI |
 | Common tool names | These two snapshots | **99** | Name intersection only |
 
-The two inventories **have the same advertised names**: 0 tool(s) only in the maintained source snapshot, 0 only in the published npm snapshot. The tool-name sets match, but these are different package revisions: source `0.1.91` is an unpublished candidate and npm `0.1.90` is the published artifact. Name parity does not establish package, schema, authority, or live hosted parity.
+The two inventories **differ**: 0 tool(s) only in the maintained source snapshot, 3 only in the published npm snapshot. Their tool-name sets differ; source/npm-only names are listed below. This is a catalog difference, not a live hosted or permission result.
 
 ## Declared by maintained source, absent from this npm snapshot (0)
 
 None.
 
-## Present in this npm snapshot, absent from maintained source declaration (0)
+## Present in this npm snapshot, absent from maintained source declaration (3)
 
-None.
+- `bind_pack_signal_mappings`
+- `read_notification_updates`
+- `revoke_signal_mapping`
 
 ## What to check in an actual integration
 

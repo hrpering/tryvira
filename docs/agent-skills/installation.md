@@ -47,6 +47,15 @@ The repository-root `SKILL.md` provides the default `vira` entrypoint. For expli
 npx skills add hrpering/tryvira --skill vira
 ```
 
+OpenCode global installation (verified with the public Skills CLI):
+
+```bash
+npx -y skills add hrpering/tryvira --skill vira --agent opencode -g -y
+```
+
+The command installs to `~/.agents/skills/vira`. Start a new OpenCode session
+before checking the available Skills.
+
 For a separate specialist, use its direct GitHub path, for example:
 
 ```bash

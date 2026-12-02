@@ -1,6 +1,6 @@
 # MCP client: discover and call a real Vira server
 
-Requires Node.js 20+. Uses the published `@tryvira/mcp@0.1.90` stdio server with `@modelcontextprotocol/client`. Run this from `examples/frameworks/mcp-client` after configuring an authorized, isolated development tenant. Secrets belong in the host environment, not the repository.
+Requires Node.js 20+. Uses the published `@tryvira/mcp@0.1.107` stdio server with `@modelcontextprotocol/client`. Run this from `examples/frameworks/mcp-client` after configuring an authorized, isolated development tenant. Secrets belong in the host environment, not the repository.
 
 ```bash
 npm ci
@@ -27,6 +27,6 @@ A tool failure, wrong scope, missing approval, or policy denial is a terminal de
 
 [Common agent-first workflow](../../../docs/agent-first-operation-flow.md) · [MCP tool/Skill map](../../../docs/reference/mcp-tools.md) · [Python/JS examples](../../agent-first/README.md).
 
-## Published MCP 0.1.90 coverage
+## Published MCP 0.1.107 coverage
 
 The current published package has a [registry-generated versioned-tool inventory](../../../docs/reference/mcp-published-tools.json), including Inbox and Conflict Inspector tools and registered Control API access. Dedicated optimization tools are not first-class entries in that snapshot. Discover with `tools/list`; use only a documented registered operation and server-side authorization for writes. This example deliberately does not perform them.

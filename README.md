@@ -28,8 +28,8 @@
       </a>
     </td>
     <td align="center">
-      <a href="https://badge.socket.dev/npm/package/@tryvira/sdk/0.1.93">
-        <img src="https://badge.socket.dev/npm/package/@tryvira/sdk/0.1.93" alt="Socket security badge for @tryvira/sdk 0.1.93" height="72" />
+      <a href="https://badge.socket.dev/npm/package/@tryvira/sdk/0.1.108">
+        <img src="https://badge.socket.dev/npm/package/@tryvira/sdk/0.1.108" alt="Socket security badge for @tryvira/sdk 0.1.108" height="72" />
       </a>
     </td>
     <td align="center">
@@ -55,6 +55,15 @@ Vira is **agent-first**. Install the single [`vira` root Skill](SKILL.md); it ro
 ~~~bash
 npx skills add hrpering/tryvira --skill vira
 ~~~
+
+For OpenCode, install the root Skill globally and select the OpenCode target:
+
+~~~bash
+npx -y skills add hrpering/tryvira --skill vira --agent opencode -g -y
+~~~
+
+This writes the Skill to `~/.agents/skills/vira`; start a new OpenCode session
+before verifying it.
 
 The default Skill uses the connected MCP server when available, otherwise documented installed JavaScript/Python SDK methods, and never routes around an authorization denial. OpenCode users can follow the [public OpenCode adapter setup](plugins/opencode/README.md). The separately distributed plugin is not embedded in this repository.
 

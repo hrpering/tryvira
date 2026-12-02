@@ -2,7 +2,7 @@
 
 This is a **public integration guide** for the separately published `@tryvira/opencode` package. It does not contain the plugin implementation or private Vira server.
 
-**Version check:** the maintained plugin source and the last recorded registry readback report **`@tryvira/opencode@0.1.76`** on 27 November 2026. The earlier public guide referenced `0.1.61`. Start in `observe`, confirm actual host lifecycle hooks and connection evidence, then consider `enforce` only after a supported interception path and server-owned approval checks are demonstrated. Recheck `npm view @tryvira/opencode version` and the installed package when upgrading; this does not prove a live OpenCode/Vira host integration. See [integration compatibility](../../docs/integration-compatibility.md).
+**Version check:** the 2 December 2026 registry readback reports **`@tryvira/opencode@0.1.93`**. Start in `observe`, confirm actual host lifecycle hooks and connection evidence, then consider `enforce` only after a supported interception path and server-owned approval checks are demonstrated. Recheck `npm view @tryvira/opencode version` and the installed package when upgrading; this does not prove a live OpenCode/Vira host integration. See [integration compatibility](../../docs/integration-compatibility.md).
 
 ## What the plugin does
 
@@ -19,6 +19,19 @@ The inspected integration implements the OpenCode V2 host lifecycle, with a `ser
 ## Start with observe mode
 
 Install the version currently available in npm through OpenCode's native plugin mechanism, or add the package to your application's `opencode.jsonc`:
+
+```bash
+opencode plugin add @tryvira/opencode@0.1.93
+opencode plugin check
+opencode --standalone plugin list
+```
+
+OpenCode 2.4.3 has a cold-location activation race: the first plain
+`opencode plugin list` can print `No plugins found` even while `plugin check`
+reports `Server / vira 0.1.93 (current)` and `debug config` contains the package.
+Run the list again after activation or use the standalone command above. This
+upstream inventory defect does not mean Vira's manifest or `./tui` export is
+missing; do not reinstall solely because the first list is empty.
 
 ```jsonc
 {
@@ -71,6 +84,7 @@ Use the [root Vira Skill](../../SKILL.md) for lifecycle decisions. The plugin is
 
 ## Troubleshooting
 
+- **`plugin list` is empty but `plugin check` sees Vira:** this is the OpenCode 2.4.3 cold-location inventory race. Retry after activation or use `opencode --standalone plugin list`; verify effective config before changing the package.
 - **Plugin load failure:** verify the released npm version, host compatibility and effective `plugins` configuration. A local `plugins/` folder beside `opencode.jsonc` is not automatically discovered; use an explicit path or OpenCode's documented plugin directory.
 - **No observation:** check host mode, API URL, authorized scope/IDs and transport status; don't equate a log line to successful server persistence.
 - **Enforce blocks everything:** inspect host capabilities, exact server-issued execution/context binding, registered tool proposal, authority digest, one-use approval and timeout. Do **not** bypass through a direct SDK tool invocation.
